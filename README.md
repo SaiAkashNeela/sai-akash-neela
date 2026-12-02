@@ -11,7 +11,7 @@ public/
   app.js                the only script (theme, email menu, articles, GitHub heatmap)
   robots.txt, sitemap.xml, llms.txt, llms-full.txt
   manifest.webmanifest, favicon.*, icon-*.png, og-image.png
-  resume/               Sai-Akash-Neela-Resume.pdf + .docx
+  resume/               Sai-Akash-Neela-Resume.pdf
   _headers              cache and security headers (Cloudflare)
 workers/worker.js       separate Worker that serves GitHub contribution data
 ```

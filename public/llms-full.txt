@@ -19,7 +19,7 @@ Before that I ran cloud operations at Roxonn and led DevOps at Bell Soft. I know
 - GitHub: https://github.com/SaiAkashNeela
 - X: https://x.com/TheSaiAkash
 - Medium: https://medium.com/@saiakashneela
-- Resume: https://saiakashneela.com/resume/Sai-Akash-Neela-Resume.pdf and https://saiakashneela.com/resume/Sai-Akash-Neela-Resume.docx
+- Resume: https://saiakashneela.com/resume/Sai-Akash-Neela-Resume.pdf
 
 ## Work experience
 
@@ -402,4 +402,4 @@ Email hello@saiakash.dev or saiakashneela@outlook.com, message @TheSaiAkash on X
 
 ### Where can I download Sai Akash Neela's resume?
 
-His latest resume is available as a PDF and a Word document.
+His latest resume is available as a PDF.
