@@ -345,7 +345,7 @@ button.gh__cell:hover, button.gh__cell:focus-visible { transform: scale(1.25); }
   .skill:not(:last-child)::after { content: "\B7  "; margin-left: 0.35em; word-spacing: 0.1em; color: var(--text-4); white-space: normal; }
 }
 
-/* ---------- Work / FAQ (collapsible cards) ---------- */
+/* ---------- Work (collapsible cards) ---------- */
 .stack { display: flex; flex-direction: column; gap: 1rem; }
 .stack--tight { gap: 0.75rem; }
 .fold { padding: 1rem; }
@@ -390,8 +390,6 @@ html.dark .logo { background: #27272a; }
   border-radius: 0.25rem; padding: 0.0625rem 0.375rem;
 }
 html.dark .tag { background: rgba(39, 39, 42, 0.6); color: #d4d4d8; }
-.faq .fold__title > span { white-space: normal; }
-.faq .fold__main { gap: 0; }
 
 /* ---------- Section header (centered, with pill badge) ---------- */
 .center-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
