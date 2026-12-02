@@ -336,11 +336,13 @@ button.gh__cell:hover, button.gh__cell:focus-visible { transform: scale(1.25); }
   padding: 0.0625rem 0.4375rem; font-size: 0.75rem; line-height: 1.125rem; font-weight: 500; letter-spacing: -0.01em;
   cursor: default;
 }
+.skill[title] { cursor: help; text-decoration: underline dotted var(--text-4); text-underline-offset: 3px; }
 @media (max-width: 639px) {
   .skills__group { grid-template-columns: minmax(0, 1fr); gap: 0.125rem; padding: 0.4375rem 0; }
   .skills__list { display: block; font-size: 0.8125rem; line-height: 1.45; color: var(--text-2); }
   .skill { display: inline; border: 0; background: none; padding: 0; color: inherit; font-size: inherit; line-height: inherit; font-weight: 400; letter-spacing: 0; }
-  .skill:not(:last-child)::after { content: "\B7  "; margin-left: 0.35em; word-spacing: 0.1em; color: var(--text-4); }
+  .skill, .skill[title] { white-space: nowrap; text-decoration: none; cursor: default; }
+  .skill:not(:last-child)::after { content: "\B7  "; margin-left: 0.35em; word-spacing: 0.1em; color: var(--text-4); white-space: normal; }
 }
 
 /* ---------- Work / FAQ (collapsible cards) ---------- */
