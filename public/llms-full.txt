@@ -148,9 +148,12 @@ A catalog of 300+ open-source, self-hosted apps you can deploy to your own Cloud
 ### Gita Sadhana (Live)
 
 - URL: https://gitasadhana.com
-- Tags: 12 Languages, Audio, AI, Education
+- App Store: https://apps.apple.com/app/id6833198350
+- Google Play: https://play.google.com/store/apps/details?id=app.gitasadhana.com
+- Source: https://github.com/SaiAkashNeela/gitasadhana
+- Tags: 12 Languages, Audio, AI, iOS & Android
 
-A free Bhagavad Gita study companion: 18 chapters and 701 verses in Sanskrit with translation and reflections in 12 languages, verse audio and Gita AI.
+A free Bhagavad Gita study companion on the web, iOS and Android: all 701 verses in Sanskrit with translation and reflections in 12 languages, verse audio and Gita AI.
 
 ### StickyDraft (Open Source)
 
