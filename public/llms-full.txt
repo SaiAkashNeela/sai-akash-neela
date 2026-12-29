@@ -2,7 +2,7 @@
 
 > I architect the battery, IoT and AI platforms behind smart energy, build scalable cloud systems, native apps and indie products, and automate real-world workflows.
 
-Website: https://saiakashneela.com/ · Last updated: 2026-11-04
+Website: https://saiakashneela.com/ · Last updated: 2026-12-29
 
 ## About
 
@@ -170,6 +170,22 @@ An instant sticky-notes board in the browser. No signup: notes stay on your devi
 
 A public leaderboard ranked purely by money. Pay from $1 to list your X handle and website, then outbid the spot above you. No accounts.
 
+### DueSoon (Live)
+
+- URL: https://duesoon.app
+- Google Play: https://play.google.com/store/apps/details?id=app.duesoon.com
+- Tags: Android, Subscriptions, Reminders, No account
+
+Every subscription and renewal on one calendar, with a reminder before each payment. No account needed: your list stays on your device.
+
+### BotForm (Open Source)
+
+- URL: https://botform.app
+- Source: https://github.com/SaiAkashNeela/botform.app
+- Tags: Forms, Google Sheets, Webhooks, No account
+
+Free, open-source form builder that turns a form into a chat with a friendly bot. Answers go to your Google Sheet, your email or any app with a webhook. No account.
+
 ### GrabAI (Company)
 
 - URL: https://grabai.co.uk
@@ -196,8 +212,6 @@ A single engineering partner for web design, custom apps, Shopify e-commerce, AW
 ## Coming soon
 
 - Jumpify (https://jumpify.link): An interactive 3D globe and 2D map for the ISS orbit, earthquakes, natural events, world radio and tap-anywhere weather.
-- DueSoon (https://duesoon.app): in development.
-- BotForm (https://botform.app): in development.
 - PrimePay (https://primepay.in): in development.
 - AmazingTricks (https://amazingtricks.in): in development.
 

@@ -23,6 +23,8 @@ Key facts:
 - [Gita Sadhana](https://gitasadhana.com): A free Bhagavad Gita study companion on the web, iOS and Android: all 701 verses in Sanskrit with translation and reflections in 12 languages, verse audio and Gita AI. App Store: https://apps.apple.com/app/id6833198350 Google Play: https://play.google.com/store/apps/details?id=app.gitasadhana.com Source: https://github.com/SaiAkashNeela/gitasadhana
 - [StickyDraft](https://stickydraft.com): An instant sticky-notes board in the browser. No signup: notes stay on your device, with optional Google or GitHub sign-in to sync. Source: https://github.com/SaiAkashNeela/stickydraft
 - [TopTheBid](https://topthebid.com): A public leaderboard ranked purely by money. Pay from $1 to list your X handle and website, then outbid the spot above you. No accounts.
+- [DueSoon](https://duesoon.app): Every subscription and renewal on one calendar, with a reminder before each payment. No account needed: your list stays on your device. Google Play: https://play.google.com/store/apps/details?id=app.duesoon.com
+- [BotForm](https://botform.app): Free, open-source form builder that turns a form into a chat with a friendly bot. Answers go to your Google Sheet, your email or any app with a webhook. No account. Source: https://github.com/SaiAkashNeela/botform.app
 - [GrabAI](https://grabai.co.uk) (Co-Founder & CTO): UK AI engineering company in Bristol and London building AI-powered products and automation: GrabWeb, GrabWork, BrickPay and Zeroforms.
 - [PixelMercury](https://pixelmercury.com) (Founder & Lead Systems Architect): Digital engineering studio that designs, builds and scales products end to end: web, AI systems, commerce and cloud infrastructure.
 - [GeeksDesigns](https://geeksdesigns.com): A single engineering partner for web design, custom apps, Shopify e-commerce, AWS cloud infrastructure and automated DevSecOps.
@@ -30,8 +32,6 @@ Key facts:
 ## Coming soon
 
 - [Jumpify](https://jumpify.link): An interactive 3D globe and 2D map for the ISS orbit, earthquakes, natural events, world radio and tap-anywhere weather.
-- [DueSoon](https://duesoon.app): in development.
-- [BotForm](https://botform.app): in development.
 - [PrimePay](https://primepay.in): in development.
 - [AmazingTricks](https://amazingtricks.in): in development.
 

@@ -630,7 +630,7 @@ html.dark .theme-toggle .i-moon { display: none; }
 .project__foot { padding-top: 0; gap: 0; }
 .project__foot .tags { display: none; }
 .project__foot .actions { padding-top: 0; }
-.project__foot .actions:not(:has(a[href*="github.com"])) { display: none; }
+.project__foot .actions:not(:has(.btn-sm--light)) { display: none; }
 .project__foot .btn-sm--dark { display: none; }
 .project__foot .btn-sm--light { position: relative; z-index: 1; padding: 0.125rem 0.5rem; font-size: 0.625rem; }
 
