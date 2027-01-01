@@ -1,0 +1,60 @@
+// What each type must have, and what else it may have. `type`, `pinned` and `date` work for all of them.
+const TYPES = {
+  prompt: { must: ['title', 'text', 'date'], may: ['url'] },
+  trick: { must: ['title', 'text', 'date'], may: ['url'] },
+  quote: { must: ['text', 'date'], may: ['by'] },
+  article: { must: ['title', 'url', 'date'], may: [] },
+  link: { must: ['title', 'url'], may: ['description', 'icon'] }
+};
+const LIMITS = { title: 120, description: 160, by: 80, text: 6000 };
+
+const webUrl = (v, protocols) => { try { return protocols.includes(new URL(v).protocol); } catch { return false; } };
+const realDate = v => /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(new Date(v)) && new Date(v).toISOString().startsWith(v);
+
+function check(item) {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) return ['must be an object in { }'];
+  const rules = Object.hasOwn(TYPES, item.type) && TYPES[item.type];
+  if (!rules) return [`type must be one of ${Object.keys(TYPES).join(', ')}`];
+  const allowed = ['type', 'pinned', 'date', ...rules.must, ...rules.may], found = [];
+  for (const k of Object.keys(item)) if (!allowed.includes(k)) found.push(`${k} is not used for type ${item.type}`);
+  for (const k of rules.must) if (item[k] === undefined) found.push(`${k} is missing`);
+  for (const k of allowed) {
+    const v = item[k];
+    if (v === undefined || k === 'type') continue;
+    if (k === 'pinned') { if (typeof v !== 'boolean') found.push('pinned must be true or false'); continue; }
+    if (typeof v !== 'string' || !v.trim()) { found.push(`${k} must be text, and not empty`); continue; }
+    const limit = k === 'text' && item.type === 'quote' ? 400 : LIMITS[k];
+    if (v.length > limit) found.push(`${k} is longer than ${limit} characters`);
+    if (k === 'url' && !webUrl(v, ['https:', 'http:'])) found.push('url must be a full address starting with https://');
+    if (k === 'icon' && !webUrl(v, ['https:']) && !/^\/(?!\/)[\w./-]+$/.test(v)) found.push('icon must start with https:// or be a file on this site');
+    if (k === 'date' && !realDate(v)) found.push('date must be a real date as YYYY-MM-DD');
+  }
+  return found;
+}
+
+// Two articles or links with one address, or two posts with the same words, are the same thing twice
+const sameness = i => ['article', 'link'].includes(i.type) ? new URL(i.url).href : i.type + ' ' + i.text.trim();
+
+function inspect(list) {
+  const good = [], found = [], seen = new Set();
+  list.forEach((item, n) => {
+    let wrong = check(item);
+    if (!wrong.length && seen.has(sameness(item))) wrong = ['is already in the list'];
+    if (wrong.length) return wrong.forEach(w => found.push(`Entry ${n + 1}${item?.title ? ` (${String(item.title).slice(0, 40)})` : ''}: ${w}`));
+    seen.add(sameness(item));
+    good.push({ item, n });
+  });
+  return { good, found };
+}
+
+/** Everything wrong with the list, in plain words. Empty when all is well. */
+export const problems = list => Array.isArray(list) ? inspect(list).found : ['The file must be a list in [ ]'];
+
+/** The entries that can be shown, in display order: pinned, then newest. On one day, the last one in the file comes first. */
+export function usable(list) {
+  if (!Array.isArray(list)) return [];
+  return inspect(list).good.sort((a, b) => {
+    const x = a.item, y = b.item, dx = x.date ?? '', dy = y.date ?? '';
+    return !!y.pinned - !!x.pinned || (dx < dy ? 1 : dx > dy ? -1 : dx ? b.n - a.n : a.n - b.n);
+  }).map(g => g.item);
+}

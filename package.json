@@ -1,12 +1,14 @@
 {
   "name": "sai-akash-neela",
   "private": true,
+  "type": "module",
   "version": "2.0.0",
   "description": "Portfolio of Sai Akash Neela: one static HTML page, one CSS file and one JS file. No build step.",
   "scripts": {
     "dev": "npx --yes serve public -l 3000",
     "build": "node -e \"require('fs').accessSync('public/index.html'); console.log('Static site: nothing to build. Serving ./public')\"",
-    "dev:links": "npx --yes wrangler pages dev public --d1 LINKS_DB --binding LINKS_KEY=local-test-key",
+    "dev:links": "npx --yes wrangler pages dev public",
+    "check": "node src/links/check.js",
     "test": "node --test test/*.test.js",
     "deploy": "npx wrangler deploy",
     "deploy:worker": "npx wrangler deploy workers/worker.js"

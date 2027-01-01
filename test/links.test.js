@@ -1,163 +1,87 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
-import { handleApi, handlePage } from '../src/links/handlers.js';
-import { seed } from '../src/links/seed.js';
+import fs from 'node:fs';
+import { problems, usable } from '../src/links/items.js';
+import { renderPage } from '../src/links/page.js';
 
-// The slice of Cloudflare's D1 interface that the code uses, on top of SQLite
-function d1() {
-  const db = new DatabaseSync(':memory:');
-  const stmt = (sql, args = []) => ({
-    bind: (...a) => stmt(sql, a),
-    all: async () => ({ results: db.prepare(sql).all(...args) }),
-    first: async () => db.prepare(sql).get(...args) ?? null,
-    exec: () => db.prepare(sql).all(...args)
-  });
-  return {
-    prepare: sql => stmt(sql),
-    batch: async list => {
-      db.exec('BEGIN');
-      try { const r = list.map(s => ({ results: s.exec() })); db.exec('COMMIT'); return r; }
-      catch (e) { db.exec('ROLLBACK'); throw e; }
-    }
-  };
-}
-const KEY = 'k'.repeat(40);
-const setup = () => ({ LINKS_DB: d1(), LINKS_KEY: KEY });
-async function call(env, method, path = '', body, key = KEY) {
-  const r = await handleApi(new Request('https://x.test/api/links' + path, {
-    method, headers: key ? { Authorization: 'Bearer ' + key } : {},
-    body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body)
-  }), env, path.slice(1) || undefined);
-  const text = await r.text();
-  return { status: r.status, body: text ? JSON.parse(text) : null };
-}
-const page = async env => (await handlePage(new Request('https://x.test/bio/link-page'), env)).text();
-const item = { url: 'https://new.example/a', title: 'New thing', type: 'link' };
+const real = JSON.parse(fs.readFileSync(new URL('../links.json', import.meta.url), 'utf8'));
+const TODAY = '2027-01-01';
+const page = list => renderPage(usable(list), TODAY);
+const article = { type: 'article', title: 'A post', url: 'https://x.com/a', date: '2026-12-01' };
+const prompt = { type: 'prompt', title: 'Write better', text: 'Line one\nLine two', date: '2026-12-02' };
+const trick = { type: 'trick', title: 'Faster tabs', text: 'Press this', url: 'https://x.com/t', date: '2026-12-03' };
+const quote = { type: 'quote', text: 'Keep going', by: 'Someone', date: '2026-12-04' };
+const link = { type: 'link', title: 'An app', url: 'https://app.com/' };
+const order = list => usable(list).map(i => i.title || i.text);
 
-test('starts with the seeded items', async () => {
-  const r = await call(setup(), 'GET', '', undefined, null);
-  assert.equal(r.status, 200);
-  assert.equal(r.body.items.length, seed.length);
-  assert.equal(r.body.items[0].title, 'ArivuLabs');
+test('links.json has no problems', () => assert.deepEqual(problems(real), []));
+
+test('every type is accepted', () => assert.deepEqual(problems([article, prompt, trick, quote, link]), []));
+
+test('newest first, wherever it sits in the file', () => {
+  assert.deepEqual(order([article, quote, link, prompt, trick]), ['Keep going', 'Faster tabs', 'Write better', 'A post', 'An app']);
 });
 
-test('adds an item, and it shows on the page above older ones but below pinned', async () => {
-  const env = setup();
-  const r = await call(env, 'POST', '', item);
-  assert.equal(r.status, 201);
-  assert.match(r.body.item.date, /^\d{4}-\d\d-\d\d$/);
-  const html = await page(env);
-  assert.ok(html.indexOf('ArivuLabs') < html.indexOf('New thing'));
-  assert.ok(html.indexOf('New thing') < html.indexOf('PilotFox'));
+test('on the same day, the one added last comes first', () => {
+  assert.deepEqual(order([article, { ...article, title: 'Later', url: 'https://x.com/b' }]), ['Later', 'A post']);
 });
 
-test('the same address updates and keeps fields that were not sent', async () => {
-  const env = setup();
-  const a = await call(env, 'POST', '', { ...item, description: 'Hello', pinned: true, date: '2026-05-01' });
-  const b = await call(env, 'POST', '', { url: item.url, title: 'Renamed' });
-  assert.equal(b.status, 200);
-  assert.deepEqual(b.body.item, { ...a.body.item, title: 'Renamed' });
-  assert.equal((await call(env, 'GET')).body.items.length, seed.length + 1);
+test('pinned comes first, and links without a date keep their file order', () => {
+  assert.deepEqual(order([link, { ...link, title: 'Two', url: 'https://two.com' }, { ...link, title: 'Top', url: 'https://top.com', pinned: true }]), ['Top', 'An app', 'Two']);
 });
 
-test('edits and removes', async () => {
-  const env = setup();
-  const { id } = (await call(env, 'POST', '', item)).body.item;
-  const e = await call(env, 'PATCH', '/' + id, { type: 'article', pinned: true });
-  assert.equal(e.body.item.type, 'article');
-  assert.equal(e.body.item.pinned, true);
-  assert.equal(e.body.item.title, 'New thing');
-  assert.equal((await call(env, 'DELETE', '/' + id)).status, 200);
-  assert.equal((await call(env, 'DELETE', '/' + id)).status, 404);
-  assert.equal((await call(env, 'PATCH', '/abc', { title: 'x' })).status, 404);
-});
-
-test('editing an address onto one that exists is refused', async () => {
-  const env = setup();
-  const { id } = (await call(env, 'POST', '', item)).body.item;
-  assert.equal((await call(env, 'PATCH', '/' + id, { url: 'https://pilotfox.app' })).status, 409);
-});
-
-test('a removed starting item stays removed, even when all are gone', async () => {
-  const env = setup();
-  for (const i of (await call(env, 'GET')).body.items) await call(env, 'DELETE', '/' + i.id);
-  assert.deepEqual((await call(env, 'GET')).body.items, []);
-  assert.match(await page(env), /Nothing here yet/);
-});
-
-test('changes need the right key', async () => {
-  const env = setup();
-  for (const k of [null, 'wrong', KEY + 'x']) {
-    assert.equal((await call(env, 'POST', '', item, k)).status, 401);
-    assert.equal((await call(env, 'PATCH', '/1', { title: 'x' }, k)).status, 401);
-    assert.equal((await call(env, 'DELETE', '/1', undefined, k)).status, 401);
-  }
-  assert.equal((await call(env, 'GET')).body.items.length, seed.length);
-});
-
-test('an unset key never lets anyone in', async () => {
-  for (const LINKS_KEY of [undefined, '']) {
-    const env = { LINKS_DB: d1(), LINKS_KEY };
-    for (const k of [null, 'undefined', ' ']) assert.equal((await call(env, 'POST', '', item, k)).status, 503);
-  }
-});
-
-test('bad input gets a 400 that says what is wrong', async () => {
-  const env = setup();
+test('each mistake is named, with the entry it is in', () => {
   const bad = [
-    ['{nope', /JSON/], ['[]', /object/], [{}, /url/], [{ url: item.url }, /title/],
-    [{ ...item, url: 'javascript:alert(1)' }, /http/], [{ ...item, url: 'data:text/html,x' }, /http/],
-    [{ ...item, url: 'not a url' }, /url/], [{ ...item, url: 'https://user:pass@x.com' }, /url/],
-    [{ ...item, title: '   ' }, /title/], [{ ...item, title: 'x'.repeat(121) }, /120/],
-    [{ ...item, description: 'x'.repeat(161) }, /160/], [{ ...item, type: 'video' }, /link.*article/],
-    [{ ...item, pinned: 'yes' }, /pinned/], [{ ...item, date: '2026-02-30' }, /date/],
-    [{ ...item, icon: 'http://x.com/a.png' }, /https/], [{ ...item, tittle: 'x' }, /tittle/]
+    [null, /object/], [{}, /type/], [{ ...article, type: 'video' }, /type/],
+    [{ ...article, title: undefined }, /title/], [{ ...article, title: ' ' }, /title/], [{ ...article, title: 'x'.repeat(121) }, /120/],
+    [{ ...article, url: undefined }, /url/], [{ ...article, url: 'javascript:alert(1)' }, /url/], [{ ...article, url: 'nope' }, /url/],
+    [{ ...prompt, url: 'data:text/html,x' }, /url/], [{ ...link, icon: 'javascript:1' }, /icon/], [{ ...link, icon: '//evil.com/a.png' }, /icon/],
+    [{ ...prompt, text: undefined }, /text/], [{ ...quote, text: 5 }, /text/], [{ ...quote, text: 'x'.repeat(401) }, /400/],
+    [{ ...article, date: undefined }, /date/], [{ ...article, date: '2026-02-30' }, /date/], [{ ...article, date: '1 Jan' }, /date/],
+    [{ ...article, pinned: 'yes' }, /pinned/], [{ ...article, tittle: 'x' }, /tittle/]
   ];
-  for (const [body, why] of bad) {
-    const r = await call(env, 'POST', '', body);
-    assert.equal(r.status, 400, JSON.stringify(body));
-    assert.match(r.body.error, why);
+  for (const [entry, why] of bad) {
+    const p = problems([link, entry]);
+    assert.ok(p.length, JSON.stringify(entry));
+    assert.match(p.join('\n'), why);
+    assert.match(p[0], /^Entry 2/);
+    assert.equal(usable([link, entry]).length, 1);
   }
-  const { id } = (await call(env, 'POST', '', item)).body.item;
-  assert.equal((await call(env, 'PATCH', '/' + id, {})).status, 400);
+  assert.match(problems({})[0], /list/);
+  assert.deepEqual(usable({}), []);
 });
 
-test('text from the agent is shown as text, never as markup', async () => {
-  const env = setup();
-  await call(env, 'POST', '', { url: 'https://x.com/?a="><script>1</script>', title: '<img src=x onerror=alert(1)>', description: '"quoted" & <b>' , icon: 'https://x.com/"onerror="alert(1)' });
-  const html = await page(env);
+test('the same address or text twice is reported, and shown once', () => {
+  assert.match(problems([article, { ...article, title: 'Again' }])[0], /Entry 2.*already/);
+  assert.match(problems([quote, quote])[0], /already/);
+  assert.equal(usable([article, { ...article, title: 'Again' }]).length, 1);
+  assert.deepEqual(problems([trick, { ...prompt, url: trick.url }]), []);
+});
+
+test('one broken entry does not take the others down', () => {
+  const html = page([article, { type: 'prompt' }, quote]);
+  assert.match(html, /A post/);
+  assert.match(html, /Keep going/);
+});
+
+test('tabs show only the types there are', () => {
+  const tabs = html => [...html.matchAll(/data-filter="(\w*)"/g)].map(m => m[1]);
+  assert.deepEqual(tabs(page([article, prompt, link])), ['', 'prompt', 'article', 'link']);
+  assert.deepEqual(tabs(page([article])), []);
+});
+
+test('a prompt keeps its line breaks and can be copied', () => {
+  const html = page([prompt]);
+  assert.match(html, /Line one\nLine two/);
+  assert.match(html, /data-copy/);
+  assert.doesNotMatch(page([trick]), /data-copy/);
+});
+
+test('text is shown as text, never as markup', () => {
+  const evil = '"><img src=x onerror=alert(1)>';
+  const html = page([{ ...prompt, title: evil, text: evil }, { ...quote, text: evil + '1', by: evil }, { ...link, title: evil, description: evil, url: 'https://x.com/?"><b>' }, { ...article, title: evil }]);
   assert.ok(!html.includes('<img src=x'));
-  assert.ok(!html.includes('<script>1'));
-  assert.ok(!html.includes('"onerror="'));
-  assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(!html.includes('?"><b>'));
 });
 
-test('with no database the page still shows the starting items and the API says so', async () => {
-  const html = await page({});
-  assert.match(html, /ArivuLabs/);
-  assert.match(html, /Solving the S3 headache/i);
-  assert.equal((await call({ LINKS_KEY: KEY }, 'POST', '', item)).status, 503);
-});
-
-test('a broken database does not break the page', async () => {
-  const log = console.error; console.error = () => {};
-  const env = { LINKS_KEY: KEY, LINKS_DB: { prepare() { throw new Error('down'); } } };
-  assert.match(await page(env), /ArivuLabs/);
-  const r = await call(env, 'GET');
-  console.error = log;
-  assert.equal(r.status, 500);
-  assert.ok(!JSON.stringify(r.body).includes('down'));
-});
-
-test('two first visits at once seed only once', async () => {
-  const env = setup();
-  const [a, b] = await Promise.all([call(env, 'GET'), call(env, 'GET')]);
-  assert.equal(a.body.items.length, seed.length);
-  assert.equal(b.body.items.length, seed.length);
-});
-
-test('other methods are refused', async () => {
-  assert.equal((await call(setup(), 'PUT', '', item)).status, 405);
-  assert.equal((await call(setup(), 'GET', '/1')).status, 405);
-});
+test('an empty list still makes a page', () => assert.match(page([]), /Nothing here yet/));
