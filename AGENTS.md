@@ -40,3 +40,7 @@ Use the words you were given. Do not make up quotes, or who said them.
 - `icon` also works for prompts, tricks and articles. Put the app's own icon in `public/bio/icons/`, 96 x 96.
 - `icon` is optional for links: an https:// address of a square image. Without it, the site's own icon is used.
 - An entry with a mistake is left off the page. If the file is not valid JSON, the site keeps its last good version.
+
+## Changing how the link page looks
+
+Browsers keep `link-page.css` and `link-page.js` for hours. After any change to them, run `npm test`: it says which value to put in `ASSETS` in `src/links/page.js`, so everyone gets the new look at once. To replace a picture, give it a new file name. Check the live page, not only the local one.

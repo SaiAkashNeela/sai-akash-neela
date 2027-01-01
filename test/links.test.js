@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { problems, usable } from '../src/links/items.js';
-import { renderPage } from '../src/links/page.js';
+import { createHash } from 'node:crypto';
+import { ASSETS, renderPage } from '../src/links/page.js';
 import { respond } from '../src/links/respond.js';
 
 const real = JSON.parse(fs.readFileSync(new URL('../links.json', import.meta.url), 'utf8'));
@@ -176,4 +177,11 @@ test('the preview picture shows on the page and when it is shared', async () => 
 
 test('every picture named in links.json is in the site', () => {
   for (const i of real) for (const f of [i.icon, i.image]) if (f?.startsWith('/')) assert.ok(fs.existsSync(new URL('../public' + f, import.meta.url)), f);
+});
+
+test('a change to the styles or the script reaches people at once', () => {
+  const h = createHash('sha1');
+  for (const f of ['link-page.css', 'link-page.js']) h.update(fs.readFileSync(new URL('../public/bio/assets/' + f, import.meta.url)));
+  const now = h.digest('hex').slice(0, 8);
+  assert.equal(ASSETS, now, `put '${now}' in ASSETS in src/links/page.js`);
 });

@@ -1,3 +1,6 @@
+// Browsers keep the style and script files for hours. A new number here makes everyone load the new ones.
+// npm test fails until it is right, and says what to put.
+export const ASSETS = '61ff4faa';
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -46,7 +49,8 @@ function visit(i) {
   return `<a ${href(i)}>${logo}${git ? 'View on GitHub' : `Open ${esc(host)}`}</a>`;
 }
 const body = (i, open) => `<div class="body">${i.image ? `<img class="preview" src="${esc(i.image)}" alt="" width="1200" height="630"${open ? '' : ' loading="lazy"'} decoding="async">` : ''}${stores(i)}<p>${words(i.text)}</p>${i.type === 'prompt' || i.url ? `<div class="acts">${i.type === 'prompt' ? COPY : ''}${i.url ? visit(i) : ''}</div>` : ''}</div>`;
-const fold = i => `<details><summary>${mark(i)}<b>${esc(i.title)}</b>${CHEVRON}</summary>${body(i)}</details>`;
+const thumb = i => i.image ? `<img class="thumb" src="${esc(i.image)}" alt="" width="1200" height="630" decoding="async">` : mark(i);
+const fold = i => `<details><summary>${thumb(i)}<b>${esc(i.title)}</b>${CHEVRON}</summary>${body(i)}</details>`;
 // The item whose own page this is, open at the top
 const feature = i => `
     <article class="feature">${i.type === 'quote' ? ROWS.quote(i) : `<h2>${mark(i)}${esc(i.title)}</h2>${body(i, true)}`}</article>`;
@@ -110,8 +114,8 @@ ${missing ? '  <meta name="robots" content="noindex">\n' : ''}  <link rel="canon
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="/bio/assets/link-page.css">
-  <script src="/bio/assets/link-page.js" defer></script>
+  <link rel="stylesheet" href="/bio/assets/link-page.css?v=${ASSETS}">
+  <script src="/bio/assets/link-page.js?v=${ASSETS}" defer></script>
   <noscript><style>.tabs,#q{display:none}</style></noscript>
 </head>
 <body>
