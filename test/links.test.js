@@ -146,3 +146,34 @@ test('an item page shows its words as text, never as markup', async () => {
   const html = await respond([{ ...prompt, title: evil, text: evil, slug: 'e' }], 'e', TODAY).text();
   assert.ok(!html.includes('<script>1') && !html.includes('<img src=x'));
 });
+
+test('addresses in the text can be tapped, and stay whole when copied', () => {
+  const text = 'See https://x.com/a?b=1&c=2. Or (http://y.com/z), not javascript:alert(1)';
+  const html = page([{ ...prompt, text }]);
+  assert.match(html, /<a href="https:\/\/x\.com\/a\?b=1&amp;c=2" target="_blank" rel="noopener">https:\/\/x\.com\/a\?b=1&amp;c=2<\/a>\. Or \(<a href="http:\/\/y\.com\/z"/);
+  assert.ok(!html.includes('href="javascript'));
+  const evil = page([{ ...prompt, text: 'https://x.com/"onclick="alert(1) https://x.com/<img src=x>' }]);
+  assert.ok(!evil.includes('"onclick=') && !evil.includes('<img src=x'));
+});
+
+test('an app gets store buttons, and only real store addresses are taken', () => {
+  const app = { ...trick, ios: 'https://apps.apple.com/app/id1', android: 'https://play.google.com/store/apps/details?id=a' };
+  assert.deepEqual(problems([app]), []);
+  const html = page([app]);
+  assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id1"[^]*App Store[^]*Google Play/);
+  assert.doesNotMatch(page([trick]), /class="store"/);
+  for (const bad of [{ ios: 'https://apple.com.evil.com/a' }, { android: 'http://play.google.com/a' }, { ios: app.android }]) assert.match(problems([{ ...trick, ...bad }]).join(), /must be the app's address/);
+});
+
+test('the preview picture shows on the page and when it is shared', async () => {
+  const own = { ...trick, image: '/bio/previews/a.jpg', slug: 'a' };
+  const html = await respond([own, prompt], 'a', TODAY).text();
+  assert.match(html, /og:image" content="https:\/\/saiakashneela\.com\/bio\/previews\/a\.jpg"/);
+  assert.match(html, /class="preview" src="\/bio\/previews\/a\.jpg"/);
+  assert.match(page([own]), /og:image" content="https:\/\/saiakashneela\.com\/og-image\.png"/);
+  assert.match(problems([{ ...trick, image: 'javascript:1' }])[0], /image/);
+});
+
+test('every picture named in links.json is in the site', () => {
+  for (const i of real) for (const f of [i.icon, i.image]) if (f?.startsWith('/')) assert.ok(fs.existsSync(new URL('../public' + f, import.meta.url)), f);
+});

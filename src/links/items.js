@@ -1,11 +1,12 @@
 // What each type must have, and what else it may have. `type`, `pinned`, `date` and `slug` work for all of them.
 const TYPES = {
-  prompt: { must: ['title', 'text', 'date'], may: ['url'] },
-  trick: { must: ['title', 'text', 'date'], may: ['url'] },
+  prompt: { must: ['title', 'text', 'date'], may: ['url', 'ios', 'android', 'icon', 'image'] },
+  trick: { must: ['title', 'text', 'date'], may: ['url', 'ios', 'android', 'icon', 'image'] },
   quote: { must: ['text', 'date'], may: ['by'] },
-  article: { must: ['title', 'url', 'date'], may: [] },
+  article: { must: ['title', 'url', 'date'], may: ['icon'] },
   link: { must: ['title', 'url'], may: ['description', 'icon'] }
 };
+const STORES = { ios: 'apps.apple.com', android: 'play.google.com' };
 /** /bio/link-page shows the whole list, so no item can have that address. */
 export const LIST = 'link-page';
 const LIMITS = { title: 120, description: 160, by: 80, text: 6000 };
@@ -28,7 +29,8 @@ function check(item) {
     const limit = k === 'text' && item.type === 'quote' ? 400 : LIMITS[k];
     if (v.length > limit) found.push(`${k} is longer than ${limit} characters`);
     if (k === 'url' && !webUrl(v, ['https:', 'http:'])) found.push('url must be a full address starting with https://');
-    if (k === 'icon' && !webUrl(v, ['https:']) && !/^\/(?!\/)[\w./-]+$/.test(v)) found.push('icon must start with https:// or be a file on this site');
+    if (['icon', 'image'].includes(k) && !webUrl(v, ['https:']) && !/^\/(?!\/)[\w./-]+$/.test(v)) found.push(`${k} must start with https:// or be a file on this site`);
+    if (STORES[k] && !(webUrl(v, ['https:']) && new URL(v).hostname === STORES[k])) found.push(`${k} must be the app's address on https://${STORES[k]}`);
     if (k === 'slug' && (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v) || v.length > 60 || v === LIST)) found.push('slug must be up to 60 small letters, numbers and single dashes, such as my-first-prompt');
     if (k === 'date' && !realDate(v)) found.push('date must be a real date as YYYY-MM-DD');
   }

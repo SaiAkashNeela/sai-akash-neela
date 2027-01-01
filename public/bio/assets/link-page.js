@@ -8,7 +8,7 @@
     range.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(range);
   }
   all('[data-copy]').forEach(function (btn) {
-    var text = btn.parentNode.querySelector('p'), label = btn.textContent, timer;
+    var text = btn.closest('.body').querySelector('p'), label = btn.textContent, timer;
     function say(words) {
       btn.textContent = words;
       clearTimeout(timer);
