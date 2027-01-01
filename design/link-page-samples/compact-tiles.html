@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Compact tiles</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0d);--ink:light-dark(#121212,#f5f5f5);--t:light-dark(#efefed,#1d1d1f);--mut:light-dark(#55554f,#b0b0aa);--line:light-dark(#dcdcd7,#35353a)}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:15px}
+main{max-width:34rem;margin:auto;padding:max(10px,env(safe-area-inset-top)) 10px max(20px,env(safe-area-inset-bottom));display:grid;gap:8px}
+header{background:var(--t);border-radius:18px;padding:8px 6px 8px 8px;display:flex;align-items:center;gap:10px}.me{width:60px;height:60px;border-radius:13px;object-fit:cover;object-position:30% 20%;flex:none}header div{flex:1}h1{font-size:18px;line-height:1.1;letter-spacing:-.02em;font-weight:800}header p{font-size:14px;color:var(--mut)}
+#so{display:flex;flex-wrap:wrap;width:88px;flex:none}#so a{width:44px;height:44px;display:grid;place-items:center}#so svg{width:19px;height:19px}header{padding-block:4px}
+#li{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#li a{border-radius:16px;padding:10px;min-height:86px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--c);color:var(--f);transition:transform .15s}
+#li img{width:32px;height:32px;border-radius:9px}#li b{font-size:14px;font-weight:700;line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}#li a:active{transform:scale(.96)}
+.po{background:var(--t);border-radius:18px;padding:10px 14px 6px}h2{font-size:16px;font-weight:700;padding-bottom:4px}#po a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid var(--line)}#po b{flex:1;font-weight:600;line-height:1.25}#po span{font-size:14px;color:var(--mut);flex:none}
+.more{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;font-weight:700;cursor:pointer}
+@media(hover:hover){#li a:hover{transform:translateY(-3px)}#po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:350px){#li b{font-size:13px}#li a{padding:9px 8px}}
+@media(min-width:600px){#li{grid-template-columns:repeat(5,1fr)}main{max-width:46rem;padding:20px}#so{width:auto}header{padding:8px}}
+@media(min-width:1000px){main{max-width:74rem;grid-template-columns:1fr 23rem;gap:12px;padding:32px;align-items:start}header{grid-column:1/-1}#li{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}#li a{min-height:112px;padding:14px}#li img{width:40px;height:40px}#li b{font-size:16px}}
+@media(min-width:2000px){html{zoom:1.3}body{min-height:calc(100svh/1.3)}}
+</style></head><body><main><header><img class="me" src="img/me.jpg" alt=""><div><h1>Sai Akash Neela</h1><p>Senior AI Engineer at Levocell</p></div><nav id="so"></nav></header>
+<nav id="li"></nav><section class="po"><h2>Articles</h2><ul id="po"></ul></section></main>
+<script src="data.js"></script><script>
+socials('so');
+// New links pick up a colour by themselves, so nobody has to choose one
+const C=['#6535e6,#fff','#f0714f,#260a02','#0670bf,#fff','#18181b,#fff','#d31d47,#fff','#f5dfa6,#3a2a10','#0f766e,#fff','#f4b9cf,#3d0a20'];
+put('li',S.all.map((l,i)=>({...l,c:C[i%C.length].split(',')})),l=>`<a style="--c:${l.c[0]};--f:${l.c[1]}" href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt=""><b>${brk(l.t)}</b></a>`);
+put('po',S.allPosts,p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${day(p.d)}</span></a></li>`);more('po',4);
+</script></body></html>

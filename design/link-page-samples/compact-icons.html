@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Compact icons</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+body{color:#fff;background:#123842;font-size:15px}
+.wp{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:30rem;margin:auto;padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));display:grid;gap:16px}
+.w{background:#fff;color:#13262b;border-radius:20px;padding:10px 12px}
+header{display:flex;gap:11px;align-items:center}.me{width:54px;height:54px;border-radius:14px;object-fit:cover;object-position:30% 20%;flex:none}header div{flex:1}h1{font-size:17px;line-height:1.15;letter-spacing:-.01em}header p{font-size:14px;color:#43575c;line-height:1.3}
+#li{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 2px}#li a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:-.02em;text-align:center;line-height:1.15;text-shadow:0 1px 3px #0c2a33;transition:transform .15s}#li img{width:58px;height:58px;border-radius:14px;box-shadow:0 2px 6px #0b26304d}#li a:active{transform:scale(.92)}
+h2{font-size:15px;padding-bottom:2px}#po a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid #dde4e5}#po b{flex:1;font-weight:600;line-height:1.25}#po span{font-size:14px;color:#4c6065;flex:none}.more{width:100%;min-height:44px;border:0;border-top:1px solid #dde4e5;background:none;font-weight:600;cursor:pointer}.po{padding-bottom:4px}
+#so{background:#e2eef0;border-radius:20px;padding:7px;display:flex;justify-content:space-around}#so a{width:46px;height:46px;border-radius:12px;background:#13262b;display:grid;place-items:center}#so a:nth-child(2){background:#0a66c2}#so a:nth-child(3){background:#000}#so a:nth-child(4){background:#c8431f}
+@media(hover:hover){#li a:hover{transform:scale(1.06)}#po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:350px){#li{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px){main{max-width:40rem;padding-block:32px;gap:24px}#li{grid-template-columns:repeat(5,1fr);gap:22px 8px}#li a{font-size:14px}#li img{width:68px;height:68px;border-radius:16px}}
+@media(min-width:1000px){main{max-width:70rem;grid-template-columns:22rem 1fr;gap:16px 56px;padding:40px 32px;min-height:100svh;align-content:center}#li{grid-column:2;grid-row:1/span 4;align-self:center;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:28px 8px;font-size:15px}#li a{font-size:15px}#li img{width:78px;height:78px;border-radius:19px}}
+@media(min-width:2000px){html{zoom:1.3}body,main{min-height:calc(100svh/1.3)}}
+</style></head><body>
+<svg class="wp" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#184d5d"/><stop offset="1" stop-color="#3f8788"/></linearGradient></defs><rect width="400" height="800" fill="url(#s)"/><path d="M0 560C60 520 110 500 170 540S290 590 400 510V800H0z" fill="#357379"/><path d="M0 640c70-50 130-20 200 5s130 10 200-35V800H0z" fill="#275c65"/><path d="M0 720c90-50 170-35 240-5s110 15 160-10V800H0z" fill="#174350"/></svg>
+<main><header class="w"><img class="me" src="img/me.jpg" alt=""><div><h1>Sai Akash Neela</h1><p>Senior AI Engineer at Levocell</p></div></header>
+<nav id="li"></nav><section class="w po"><h2>Articles</h2><ul id="po"></ul></section><nav id="so"></nav></main>
+<script src="data.js"></script><script>
+socials('so');
+put('li',S.all,l=>`<a href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt=""><span>${brk(l.t)}</span></a>`);
+put('po',S.allPosts,p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${day(p.d)}</span></a></li>`);more('po',3);
+</script></body></html>

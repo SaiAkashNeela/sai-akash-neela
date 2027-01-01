@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>Link page samples</title>
-<meta name="claude:search" content="Seven sample designs for a personal link-in-bio page with links and articles, similar to Linktree. Flip between the designs and see each one on phone, tablet and desktop side by side, or full screen on a phone.">
+<meta name="claude:search" content="Ten sample designs for a personal link-in-bio page with links and articles, similar to Linktree, led by three compact ones built for long lists. Flip between the designs and see each one on phone, tablet and desktop side by side, or full screen on a phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#d9d9d6,#1b1b1c);--bar:light-dark(#fff,#0d0d0e);--ink:light-dark(#151515,#f3f3f3);--mut:light-dark(#555,#b5b5b5);--sel:light-dark(#151515,#f3f3f3);--on:light-dark(#fff,#111)}
@@ -20,7 +20,7 @@ button[aria-pressed=true]{background:var(--sel);color:var(--on)}button:focus-vis
 <div class="nav"><button id="prev">Back</button><span id="now" aria-live="polite"></span><button id="next">Next</button></div></div>
 <div id="st"></div>
 <script>{
-const D=[['clean','Clean'],['portrait','Portrait'],['tiles','Tiles'],['poster','Poster'],['battery','Battery'],['home-screen','Home screen'],['chat','Chat']];
+const D=[['compact-list','Compact list'],['compact-tiles','Compact tiles'],['compact-icons','Compact icons'],['clean','Clean'],['portrait','Portrait'],['tiles','Tiles'],['poster','Poster'],['battery','Battery'],['home-screen','Home screen'],['chat','Chat']];
 const Z={Phone:[390,844],Tablet:[820,1180],Desktop:[1440,900]},M=['All screens','Phone','Tablet','Desktop'];
 const $=i=>document.getElementById(i),st=$('st');let d=0,m=innerWidth<1000?'Phone':'All screens',key='';
 const at=()=>Math.max(0,D.findIndex(x=>x[0]===location.hash.slice(1)));

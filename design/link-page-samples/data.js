@@ -27,3 +27,29 @@ const ico = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentC
 const arrow = '<svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const put = (id, a, f) => { document.getElementById(id).innerHTML = a.map(f).join(''); };
 const socials = id => put(id, S.social, ([n, u, p]) => `<a href="${u}" ${A} aria-label="${n}">${ico(p)}</a>`);
+
+// Fuller list for the compact designs: every project and article, as the page would look once it fills up.
+S.all = [...S.links,
+  { t: 'DueSoon', d: 'Every subscription on one calendar', h: 'duesoon.app', i: 'duesoon' },
+  { t: 'BotForm', d: 'Forms that feel like a chat', h: 'botform.app', i: 'botform' },
+  { t: 'PDFamaze', d: '51 free PDF tools in your browser', h: 'pdfamaze.com', i: 'pdfamaze' },
+  { t: 'CheckEmail', d: 'Open-source email validation', h: 'checkemail.dev', i: 'checkemail' },
+  { t: 'StickyDraft', d: 'Instant sticky notes, no signup', h: 'stickydraft.com', i: 'stickydraft' },
+  { t: 'TopTheBid', d: 'A leaderboard ranked by money', h: 'topthebid.com', i: 'topthebid' },
+  { t: 'GrabAI', d: 'AI engineering company, UK', h: 'grabai.co.uk', i: 'grabai' },
+  { t: 'PixelMercury', d: 'Digital engineering studio', h: 'pixelmercury.com', i: 'pixelmercury' },
+  { t: 'GeeksDesigns', d: 'Web, apps and cloud', h: 'geeksdesigns.com', i: 'geeksdesigns' }
+];
+S.allPosts = [...S.posts.slice(0, 3),
+  { t: 'A leaderboard where money is the only rule', d: '30 Aug 2026', k: 'topthebid' }, S.posts[3],
+  { t: 'Building a calm place to read the Bhagavad Gita', d: '18 Jun 2026', k: 'gita-sadhana' },
+  { t: 'Solving the S3 headache', d: '19 Feb 2026', k: 'bucketstack' }
+];
+// Lets long joined names such as OpenFlareStack break between words
+const brk = t => t.replace(/([a-z])([A-Z])/g, '$1<wbr>$2');
+const day = d => d.replace(/ \d{4}$/, '');
+// Show the newest few, with a button for the rest
+const more = (id, n) => { const b = document.getElementById(id), x = [...b.children].slice(n); if (!x.length) return;
+  x.forEach(e => e.hidden = true);
+  b.insertAdjacentHTML('afterend', `<button class="more" type="button">Show all ${n + x.length}</button>`);
+  b.nextElementSibling.onclick = e => { x.forEach(i => i.hidden = false); e.target.remove(); x[0].querySelector('a')?.focus({ preventScroll: true }); }; };
