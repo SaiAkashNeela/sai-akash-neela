@@ -30,7 +30,7 @@ const href = i => out(i.url);
 const ROWS = {
   link: i => `<a ${href(i)}><img src="${esc(icon(i))}" alt="" width="30" height="30" loading="lazy" decoding="async"><b>${esc(i.title)}</b>${i.description ? `<span class="about">${esc(i.description)}</span>` : ''}</a>`,
   article: (i, today) => `<a ${href(i)}>${mark(i)}<b>${esc(i.title)}</b><time datetime="${i.date}">${shortDate(i.date, today)}</time></a>`,
-  quote: i => `<figure>${mark(i)}<div><blockquote>${esc(i.text)}</blockquote>${i.by ? `<figcaption>${esc(i.by)}</figcaption>` : ''}</div></figure>`,
+  quote: i => `<figure>${i.image ? '' : mark(i)}<div>${i.image ? `<img class="preview" src="${esc(i.image)}" alt="" width="1200" height="630" decoding="async">` : ''}<blockquote>${words(i.text)}</blockquote>${i.by ? `<figcaption>${esc(i.by)}</figcaption>` : ''}</div></figure>`,
   prompt: i => fold(i),
   trick: i => fold(i)
 };

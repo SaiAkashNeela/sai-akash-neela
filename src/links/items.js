@@ -2,7 +2,7 @@
 const TYPES = {
   prompt: { must: ['title', 'text', 'date'], may: ['url', 'ios', 'android', 'icon', 'image'] },
   trick: { must: ['title', 'text', 'date'], may: ['url', 'ios', 'android', 'icon', 'image'] },
-  quote: { must: ['text', 'date'], may: ['by'] },
+  quote: { must: ['text', 'date'], may: ['by', 'image'] },
   article: { must: ['title', 'url', 'date'], may: ['icon'] },
   link: { must: ['title', 'url'], may: ['description', 'icon'] }
 };

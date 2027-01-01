@@ -36,7 +36,7 @@ Use the words you were given. Do not make up quotes, or who said them.
 - `url` is optional for prompts and tricks, and `by` is optional for quotes.
 - Web addresses written inside `text` are tappable by themselves. Nothing extra to do.
 - For an app, give its store addresses as `"ios"` and `"android"` on a prompt or trick, not in the text. They show as App Store and Google Play buttons at the top.
-- `image` is for prompts and tricks: a 1200 x 630 picture in `public/bio/previews/<slug>.jpg`, under 200 KB, given as `"/bio/previews/<slug>.jpg"`. It shows on the page, and when the link is shared. Always add one. Without it, sharing shows the general picture.
+- `image` is for prompts, tricks and quotes: a 1200 x 630 picture in `public/bio/previews/<slug>.jpg`, under 200 KB, given as `"/bio/previews/<slug>.jpg"`. It shows on the page, and when the link is shared. Always add one. Without it, sharing shows the general picture.
 - `icon` also works for prompts, tricks and articles. Put the app's own icon in `public/bio/icons/`, 96 x 96.
 - `icon` is optional for links: an https:// address of a square image. Without it, the site's own icon is used.
 - An entry with a mistake is left off the page. If the file is not valid JSON, the site keeps its last good version.
