@@ -10,6 +10,11 @@
     </image:image>
   </url>
   <url>
+    <loc>https://saiakashneela.com/bio/link-page</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://saiakashneela.com/resume/Sai-Akash-Neela-Resume.pdf</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>

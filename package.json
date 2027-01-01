@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "npx --yes serve public -l 3000",
     "build": "node -e \"require('fs').accessSync('public/index.html'); console.log('Static site: nothing to build. Serving ./public')\"",
+    "dev:links": "npx --yes wrangler pages dev public --d1 LINKS_DB --binding LINKS_KEY=local-test-key",
+    "test": "node --test test/*.test.js",
     "deploy": "npx wrangler deploy",
     "deploy:worker": "npx wrangler deploy workers/worker.js"
   }

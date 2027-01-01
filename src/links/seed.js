@@ -1,0 +1,26 @@
+// The items the page starts with, in display order. Used once to fill a new database,
+// and shown as they are when there is no database.
+export const seed = [
+  { type: 'link', url: 'https://arivulabs.ai/', title: 'ArivuLabs', description: 'AI voice agents that answer your calls in 70+ languages', icon: '/bio/icons/arivulabs.png', date: null, pinned: true },
+  { type: 'link', url: 'https://pilotfox.app/', title: 'PilotFox', description: 'Web analytics that follow the revenue', icon: '/bio/icons/pilotfox.png', date: null, pinned: false },
+  { type: 'link', url: 'https://bucketstack.app/', title: 'BucketStack', description: 'Free S3 file manager for Mac, Windows and Linux', icon: '/bio/icons/bucketstack.png', date: null, pinned: false },
+  { type: 'link', url: 'https://mackitty.com/', title: 'MacKitty', description: 'A tiny native Mac cleaner', icon: '/bio/icons/mackitty.png', date: null, pinned: false },
+  { type: 'link', url: 'https://openflarestack.com/', title: 'OpenFlareStack', description: '300+ open-source apps for your own Cloudflare', icon: '/bio/icons/openflarestack.png', date: null, pinned: false },
+  { type: 'link', url: 'https://gitasadhana.com/', title: 'Gita Sadhana', description: 'Bhagavad Gita study companion', icon: '/bio/icons/gitasadhana.png', date: null, pinned: false },
+  { type: 'link', url: 'https://duesoon.app/', title: 'DueSoon', description: 'Every subscription on one calendar', icon: '/bio/icons/duesoon.png', date: null, pinned: false },
+  { type: 'link', url: 'https://botform.app/', title: 'BotForm', description: 'Forms that feel like a chat', icon: '/bio/icons/botform.png', date: null, pinned: false },
+  { type: 'link', url: 'https://pdfamaze.com/', title: 'PDFamaze', description: '51 free PDF tools in your browser', icon: '/bio/icons/pdfamaze.png', date: null, pinned: false },
+  { type: 'link', url: 'https://checkemail.dev/', title: 'CheckEmail', description: 'Open-source email validation', icon: '/bio/icons/checkemail.png', date: null, pinned: false },
+  { type: 'link', url: 'https://stickydraft.com/', title: 'StickyDraft', description: 'Instant sticky notes, no signup', icon: '/bio/icons/stickydraft.png', date: null, pinned: false },
+  { type: 'link', url: 'https://topthebid.com/', title: 'TopTheBid', description: 'A leaderboard ranked by money', icon: '/bio/icons/topthebid.png', date: null, pinned: false },
+  { type: 'link', url: 'https://grabai.co.uk/', title: 'GrabAI', description: 'AI engineering company, UK', icon: '/bio/icons/grabai.png', date: null, pinned: false },
+  { type: 'link', url: 'https://pixelmercury.com/', title: 'PixelMercury', description: 'Digital engineering studio', icon: '/bio/icons/pixelmercury.png', date: null, pinned: false },
+  { type: 'link', url: 'https://geeksdesigns.com/', title: 'GeeksDesigns', description: 'Web, apps and cloud', icon: '/bio/icons/geeksdesigns.png', date: null, pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-pilotfox', title: 'Why I built analytics that follow the money', description: '', icon: '', date: '2026-11-02', pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-mackitty', title: 'A native Mac cleaner I can actually trust', description: '', icon: '', date: '2026-09-21', pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-openflarestack', title: 'Stop renting software, run it on your own Cloudflare', description: '', icon: '', date: '2026-09-14', pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-topthebid', title: 'A leaderboard where money is the only rule', description: '', icon: '', date: '2026-08-30', pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-arivulabs', title: 'Giving every business a voice agent and an ad', description: '', icon: '', date: '2026-08-12', pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-gita-sadhana', title: 'Building a calm place to read the Bhagavad Gita', description: '', icon: '', date: '2026-06-18', pinned: false },
+  { type: 'article', url: 'https://saiakashneela.com/#why-i-built-bucketstack', title: 'Solving the S3 headache', description: '', icon: '', date: '2026-02-19', pinned: false }
+];
