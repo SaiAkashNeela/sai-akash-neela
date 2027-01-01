@@ -41,7 +41,7 @@ const SOCIAL = [
   ['Email', 'mailto:hello@saiakash.dev', 'M3 5h18a1 1 0 0 1 1 1v.6l-10 6.2L2 6.6V6a1 1 0 0 1 1-1zm-1 4v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9l-10 6.2z']
 ];
 const TITLE = 'Sai Akash Neela | Prompts, tricks and articles';
-const ABOUT = 'Prompts, tricks, quotes, articles and apps from Sai Akash Neela, Senior AI Engineer at Levocell.';
+const ABOUT = 'Prompts, tricks, quotes, articles and apps from Sai Akash Neela, AI engineer.';
 const PAGE = 'https://saiakashneela.com/bio';
 const short = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
 
@@ -96,7 +96,7 @@ ${missing ? '  <meta name="robots" content="noindex">\n' : ''}  <link rel="canon
   <main>
     <header>
       <img class="me" src="/bio/assets/me.jpg" alt="" width="52" height="52" fetchpriority="high">
-      <div><h1><a href="${one || missing ? '/bio' : 'https://saiakashneela.com/'}">Sai Akash Neela</a></h1><p>Senior AI Engineer at Levocell</p></div>
+      <div><h1><a href="${one || missing ? '/bio' : 'https://saiakashneela.com/'}">Sai Akash Neela</a></h1><p>AI engineer</p></div>
       <nav class="social" aria-label="Profiles">${SOCIAL.map(([n, u, p]) => `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener me"' : ''} aria-label="${n}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${p}"/></svg></a>`).join('')}</nav>
       ${items.length ? '<input id="q" type="search" placeholder="Search" aria-label="Search this page" autocomplete="off">' : ''}
     </header>${missing ? '\n    <p class="note">That link isn\'t here any more. Here\'s everything else.</p>' : ''}${one ? feature(one) : ''}${items.length ? `${tabs}
