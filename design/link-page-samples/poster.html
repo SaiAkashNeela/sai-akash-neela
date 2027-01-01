@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Poster</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+body{background:#ff5b2e;color:#1a0904;font-family:Archivo,system-ui,sans-serif}
+main{padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:grid;gap:24px}
+header{display:flex;align-items:center;gap:12px}.me{width:56px;height:56px;border-radius:50%;object-fit:cover}h1{font-size:18px;font-weight:600;line-height:1.2}header p{font-size:15px;line-height:1.3}
+#li a{display:block;border-top:3px solid;padding:8px 0 10px}#li a:last-child{border-bottom:3px solid}
+#li b{font:400 60px/1.02 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;display:inline-block;padding-top:.06em}
+#li span{display:block;font-size:15px;font-weight:500}
+h2{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:12px}
+.po{background:#1a0904;color:#ffe9e1;margin-inline:-16px;padding:24px 16px}.po a{display:block;padding:12px 0;border-top:1px solid #5b3a2f}.po b{font-weight:600;font-size:17px;display:block}.po span{font-size:14px;color:#e9b7a6}
+#so{display:flex;justify-content:space-between}#so a{width:64px;height:52px;display:grid;place-items:center;border:3px solid;border-radius:999px}
+@media(hover:hover){#li a:hover{background:#1a0904;color:#ff5b2e}.po a:hover b{text-decoration:underline;text-underline-offset:3px}}#li a:active{background:#1a0904;color:#ff5b2e}
+@media(min-width:800px){main{grid-template:auto 1fr auto/minmax(0,1.5fr) minmax(260px,1fr);gap:0 40px;padding:0 0 0 40px;min-height:100svh}header{padding-top:32px}#li{grid-column:1;padding-block:24px 36px}#li a{padding:10px 0 14px}#li b{font-size:clamp(50px,7vw,76px)!important}
+.po{grid-column:2;grid-row:1/span 3;margin:0;padding:40px 32px}h2{font-size:clamp(36px,4vw,56px)}#so{justify-content:flex-start;gap:12px;padding-bottom:36px}}
+@media(min-width:1100px){#li a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:4px 0 8px}#li b{font-size:clamp(66px,min(6.1vw,11.5svh),156px)!important}#li span{flex:0 0 11rem;text-align:right;font-size:clamp(14px,1.1vw,20px)}}
+</style></head><body><main><header><img class="me" src="img/me.jpg" alt=""><div><h1>Sai Akash Neela</h1><p>Senior AI Engineer, Levocell</p></div></header>
+<nav id="li"></nav><section class="po"><h2>Things I wrote</h2><ul id="po"></ul></section><nav id="so"></nav></main>
+<script src="data.js"></script><script>
+socials('so');
+put('li',S.links,l=>`<a href="${url(l.h)}" ${A}><b>${l.t}</b><span>${l.d}</span></a>`);
+put('po',S.posts,p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${p.d}</span></a></li>`);
+// Phone: every name is set as wide as the screen
+const fit=()=>{const w=document.getElementById('li').clientWidth;document.querySelectorAll('#li b').forEach(b=>{b.style.fontSize='60px';b.style.fontSize=Math.min(112,60*w/b.offsetWidth*.995)+'px'})};
+fit();document.fonts.ready.then(fit);addEventListener('resize',fit);
+</script></body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Link page samples</title>
+<meta name="claude:search" content="Seven sample designs for a personal link-in-bio page with links and articles, similar to Linktree. Flip between the designs and see each one on phone, tablet and desktop side by side, or full screen on a phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9d9d6,#1b1b1c);--bar:light-dark(#fff,#0d0d0e);--ink:light-dark(#151515,#f3f3f3);--mut:light-dark(#555,#b5b5b5);--sel:light-dark(#151515,#f3f3f3);--on:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;overflow:hidden}
+.bar{background:var(--bar);display:flex;gap:8px 20px;padding:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+button{font:inherit;font-weight:600;color:var(--mut);background:none;border:0;border-radius:10px;min-height:44px;padding:0 13px;white-space:nowrap;cursor:pointer;flex:none}
+button[aria-pressed=true]{background:var(--sel);color:var(--on)}button:focus-visible{outline:3px solid #2f7cf6;outline-offset:-3px}
+#st{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:22px;padding:18px;overflow:hidden}
+.f{position:relative;flex:none;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 6px 24px #0003}.f iframe{border:0;transform-origin:0 0;position:absolute;inset:0 auto auto 0}
+.nav{display:none}
+@media(max-width:699px){body{flex-direction:column-reverse}.pick,.size{display:none}.bar{padding:6px 8px;flex-wrap:nowrap}.nav{display:flex;width:100%;align-items:center;justify-content:space-between}.nav span{text-align:center;font-weight:600}.nav small{display:block;font-weight:400;font-size:13px;color:var(--mut)}#st{padding:0;gap:0}.f{border-radius:0;box-shadow:none}}
+</style></head><body>
+<div class="bar"><div class="row pick" id="pick" role="group" aria-label="Design"></div><div class="row size" id="size" role="group" aria-label="Screen"></div>
+<div class="nav"><button id="prev">Back</button><span id="now" aria-live="polite"></span><button id="next">Next</button></div></div>
+<div id="st"></div>
+<script>{
+const D=[['clean','Clean'],['portrait','Portrait'],['tiles','Tiles'],['poster','Poster'],['battery','Battery'],['home-screen','Home screen'],['chat','Chat']];
+const Z={Phone:[390,844],Tablet:[820,1180],Desktop:[1440,900]},M=['All screens','Phone','Tablet','Desktop'];
+const $=i=>document.getElementById(i),st=$('st');let d=0,m=innerWidth<1000?'Phone':'All screens',key='';
+const at=()=>Math.max(0,D.findIndex(x=>x[0]===location.hash.slice(1)));
+function size(){const W=st.clientWidth-(small()?0:36),H=st.clientHeight-(small()?0:36),fs=[...st.children];
+  if(small()){const f=fs[0],i=f.firstChild;for(const e of[f,i]){e.style.width=W+'px';e.style.height=H+'px'}i.style.transform='none';return}
+  const ns=fs.map(f=>Z[f.dataset.z]),gap=22*(ns.length-1);
+  // one shared height, then shrink the row if it is too wide
+  let hs=ns.map(([w,h])=>h>w?H:H*.72),tw=ns.reduce((s,[w,h],i)=>s+w*hs[i]/h,0),k=Math.min(1,(W-gap)/tw);
+  fs.forEach((f,i)=>{const [w,h]=ns[i],s=Math.min(1,(ns.length===1?Math.min(W/w,H/h):hs[i]/h*k)),e=f.firstChild;f.style.width=w*s+'px';f.style.height=h*s+'px';e.style.width=w+'px';e.style.height=h+'px';e.style.transform=`scale(${s})`})}
+const small=()=>innerWidth<700;
+function draw(){const zs=small()?['Phone']:m==='All screens'?Object.keys(Z):[m],k=d+zs.join()+small();
+  if(k!==key){key=k;st.innerHTML=zs.map(z=>`<div class="f" data-z="${z}"><iframe src="${D[d][0]}.html" title="${D[d][1]} design, ${z}"></iframe></div>`).join('')}
+  $('now').innerHTML=`${D[d][1]}<small>${d+1} of ${D.length}</small>`;
+  $('pick').innerHTML=D.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===d}">${i+1}. ${x[1]}</button>`).join('');
+  $('size').innerHTML=M.map(x=>`<button data-m="${x}" aria-pressed="${x===m}">${x}</button>`).join('');size()}
+const go=i=>{d=(i+D.length)%D.length;try{history.replaceState(null,'','#'+D[d][0])}catch(e){}draw()};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('size').onclick=e=>{const b=e.target.closest('button');if(b){m=b.dataset.m;draw()}};
+$('prev').onclick=()=>go(d-1);$('next').onclick=()=>go(d+1);
+addEventListener('hashchange',()=>{d=at();draw()});addEventListener('resize',draw);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(d+1);if(e.key==='ArrowLeft')go(d-1)});
+d=at();draw();
+}</script></body></html>

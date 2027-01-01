@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Chat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0f1419,#f1f3f5);--b:light-dark(#eceef1,#25282c);--mut:light-dark(#536069,#a3adb5);--line:light-dark(#dfe3e6,#2f3336);--me:#0b66d8}
+body{background:var(--bg);color:var(--ink)}html{scroll-padding-top:90px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;gap:12px;align-items:center}
+.me{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}h1{font-size:17px;line-height:1.2}header p{font-size:14px;color:var(--mut)}
+main{max-width:40rem;margin:auto;padding:20px 14px 110px;display:flex;flex-direction:column;gap:8px}
+.b{background:var(--b);padding:10px 15px;border-radius:20px;max-width:82%;width:fit-content}.u{align-self:flex-end;background:var(--me);color:#fff;margin-top:16px;border-bottom-right-radius:6px}.e{border-bottom-left-radius:6px}
+.list{width:min(88%,27rem);background:var(--b);border-radius:20px 20px 20px 6px;overflow:hidden}.list a{display:flex;gap:12px;align-items:center;padding:11px 14px;min-height:64px}.list a+a{border-top:1px solid var(--line)}.list img{width:44px;height:44px;border-radius:11px;flex:none}.list b{display:block;font-weight:600;font-size:16px;line-height:1.3}.list span{font-size:14px;color:var(--mut);display:block;line-height:1.35}.list div{flex:1}.list .ar{color:var(--mut);flex:none}.list a:active{background:var(--line)}
+#so{display:flex;gap:8px}#so a{width:56px;height:56px;border-radius:50%;background:var(--b);display:grid;place-items:center}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom))}footer div{max-width:38rem;margin:auto;display:flex;gap:8px}footer a{flex:1;text-align:center;font-weight:600;font-size:15px;padding:12px 6px;border-radius:999px;border:1.5px solid var(--me);color:light-dark(#0b5cc4,#7db4ff)}
+@media(hover:hover){.list a:hover{background:var(--line)}footer a:hover{background:var(--me);color:#fff}}
+@media(min-width:900px){body{display:grid;grid-template-columns:22rem 1fr;grid-template-rows:1fr auto}header{flex-direction:column;justify-content:flex-end;text-align:center;height:calc(100svh - 190px);border:0;border-right:1px solid var(--line);padding:24px}.me{width:148px;height:148px}h1{font-size:26px;margin-top:8px}header p{font-size:16px;max-width:17rem}footer{position:sticky;top:calc(100svh - 190px);height:190px;grid-column:1;border:0;border-right:1px solid var(--line);padding:16px 40px}footer div{flex-direction:column}footer a{flex:none;padding:11px}main{grid-column:2;grid-row:1/span 2;width:100%;max-width:48rem;padding:40px 32px 60px}}
+</style></head><body><header><img class="me" src="img/me.jpg" alt=""><div><h1>Sai Akash Neela</h1><p>Senior AI Engineer at Levocell</p></div></header>
+<main><p class="b">Hey, I'm Sai 👋</p><p class="b e">I build AI, cloud and energy systems, plus a few apps of my own.</p>
+<p class="b u" id="apps">What have you built?</p><div class="list" id="li"></div>
+<p class="b u" id="articles">Anything I can read?</p><div class="list" id="po"></div>
+<p class="b u" id="contact">Where can I reach you?</p><p class="b e">Any of these works:</p><nav id="so"></nav></main>
+<footer><div><a href="#apps">Apps</a><a href="#articles">Articles</a><a href="#contact">Contact</a></div></footer>
+<script src="data.js"></script><script>
+socials('so');
+put('li',S.links,l=>`<a href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt=""><div><b>${l.t}</b><span>${l.d}</span></div>${arrow}</a>`);
+put('po',S.posts,p=>`<a href="${post(p.k)}" ${A}><div><b>${p.t}</b><span>${p.d}</span></div>${arrow}</a>`);
+</script></body></html>

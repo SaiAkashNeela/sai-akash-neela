@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Tiles</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0d);--ink:light-dark(#121212,#f5f5f5);--t:light-dark(#efefed,#1d1d1f);--mut:light-dark(#55554f,#b0b0aa)}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));max-width:80rem;margin:auto;grid-auto-flow:dense}
+main>*,.g{border-radius:24px}.g{grid-column:span 2;min-height:160px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;transition:transform .2s}
+.me{grid-column:span 2;width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:30% 20%}
+.hi{grid-column:span 2;background:var(--t);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}h1{font-size:clamp(24px,7.2vw,30px);line-height:1;letter-spacing:-.03em;font-weight:800}.hi p{font-size:14px;color:var(--mut)}
+.g img{width:48px;height:48px;border-radius:12px}.g b{font-size:18px;font-weight:700;line-height:1.1;display:block}.g span{font-size:14px;line-height:1.3;display:block;margin-top:4px}.g .ar{position:absolute;top:18px;right:18px}
+.g:active{transform:scale(.97)}
+.arivulabs{grid-column:span 4;background:#6535e6;color:#fff;min-height:190px}.arivulabs b{font-size:30px;letter-spacing:-.02em}.arivulabs span{font-size:16px}.arivulabs .wv{position:absolute;right:20px;bottom:0;height:72%;color:#7d53f0;z-index:0}.arivulabs div{position:relative;max-width:58%}@media(max-width:350px){.g{padding:13px}.g b{font-size:15px;letter-spacing:-.02em}.g{padding-inline:11px}}
+.pilotfox{background:#f0714f;color:#260a02}.bucketstack{background:#0670bf;color:#fff}.mackitty{background:#111;color:#fff;border:1px solid #333}.openflarestack{background:#d31d47;color:#fff}.gitasadhana{grid-column:span 4;background:#f7e9c8;color:#3a2a10;min-height:0;flex-direction:row;justify-content:flex-start;align-items:center}
+.po{grid-column:span 4;background:var(--t);padding:18px}h2{font-size:20px;font-weight:700}.po a{display:block;padding:12px 0;border-top:1px solid light-dark(#d9d9d4,#38383b)}.po ul{margin-top:10px}.po b{font-weight:600;display:block}.po span{font-size:14px;color:var(--mut)}
+#so{grid-column:span 4;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#so a{height:72px;border-radius:24px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+@media(hover:hover){.g:hover{transform:translateY(-4px)}.po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(min-width:700px){main{grid-template-columns:repeat(8,1fr);gap:14px;padding:24px;min-height:100svh;align-content:center}.g{min-height:200px}.arivulabs,.po{grid-row:span 1}.gitasadhana{grid-column:span 4}.g img{width:56px;height:56px}h1{font-size:32px}.po{grid-row:span 2}#so{align-self:stretch}#so a{height:100%;min-height:72px}}
+@media(min-width:1100px){main{grid-template-columns:repeat(12,1fr);min-height:100svh;align-content:center}.me,.hi,.pilotfox,.bucketstack,.mackitty,.openflarestack{grid-column:span 3}.arivulabs{grid-column:span 6}.po{grid-column:span 6;grid-row:span 2}.gitasadhana{grid-column:span 3;grid-row:span 2;flex-direction:column;justify-content:space-between;align-items:flex-start}#so{grid-column:span 3;grid-row:span 2;grid-template-columns:1fr 1fr}.arivulabs .wv{right:32px}.me{aspect-ratio:auto;height:250px}.hi h1{font-size:38px}.hi p{font-size:16px}}
+</style></head><body><main id="m"><img class="me" src="img/me.jpg" alt="Sai Akash Neela"><header class="hi"><h1>Sai Akash Neela</h1><p>Senior AI Engineer at Levocell and indie maker</p></header></main>
+<script src="data.js"></script><script>
+document.getElementById('m').insertAdjacentHTML('beforeend',S.links.map(l=>`<a class="g ${l.i}" href="${url(l.h)}" ${A}>${l.pin?'<svg class="wv" viewBox="0 0 120 100" fill="currentColor" aria-hidden="true"><rect x="0" y="62" width="16" height="60" rx="8"/><rect x="26" y="34" width="16" height="90" rx="8"/><rect x="52" y="4" width="16" height="120" rx="8"/><rect x="78" y="44" width="16" height="80" rx="8"/><rect x="104" y="24" width="16" height="100" rx="8"/></svg>':''}<img src="img/${l.i}.png" alt=""><div><b>${l.t}</b><span>${l.d}</span></div></a>`).join('')+`<section class="po"><h2>Articles</h2><ul>${S.posts.map(p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${p.d}</span></a></li>`).join('')}</ul></section><nav id="so"></nav>`);socials('so');
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Portrait</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+body{background:#26301f;color:#f4f6ea;font-family:"Instrument Sans",system-ui,sans-serif;color-scheme:dark}
+.ph{position:sticky;top:0;height:min(100vw,56svh);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:30% 22%}
+.sheet{position:relative;background:#26301f;border-radius:28px 28px 0 0;margin-top:-32px;padding:26px 20px max(36px,env(safe-area-inset-bottom));display:grid;gap:26px}
+h1{font-size:clamp(34px,10vw,56px);line-height:1;letter-spacing:-.035em;font-weight:700}.sheet p{color:#c9d0b6;margin-top:10px}
+#so{display:flex;gap:4px;margin:14px 0 0 -12px}#so a{width:46px;height:46px;display:grid;place-items:center}
+#li{display:grid;gap:8px}#li a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px 10px 10px;border-radius:999px;background:#e4ecc8;color:#1b2314;transition:transform .15s}
+#li a:first-child{background:#fff}#li img{width:44px;height:44px;border-radius:50%;object-fit:cover}#li b{flex:1;font-size:18px;font-weight:600}#li a:active{transform:scale(.98)}
+h2{font-size:20px;font-weight:600;margin-bottom:4px}#po a{display:block;padding:14px 0;border-bottom:1px solid #4a573d}#po b{font-weight:500;font-size:17px;display:block}#po span{font-size:14px;color:#b6bf9f}
+@media(hover:hover){#li a:hover{transform:translateX(6px)}#po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(min-width:600px) and (max-width:999px) and (orientation:portrait){.ph{height:min(70vw,62svh)}.ph img{object-position:50% 24%}.sheet{padding-inline:max(32px,calc(50vw - 20rem))}}
+@media(min-width:1000px),(min-width:560px) and (orientation:landscape){body{display:grid;grid-template-columns:minmax(0,42vw) 1fr}.ph{height:100svh}.ph img{object-position:38% 30%}.sheet{margin:0;border-radius:0;padding:clamp(40px,6vw,96px);align-content:center;min-height:100svh;max-width:52rem;gap:32px}}
+@media(min-width:1200px){#li{grid-template-columns:1fr 1fr}#po{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}@media(hover:hover){#li a:hover{transform:translateY(-2px)}}}
+</style></head><body>
+<div class="ph"><img src="img/me.jpg" alt="Sai Akash Neela, smiling"></div>
+<main class="sheet"><header><h1>Sai Akash Neela</h1><p>I build AI, cloud and energy systems, and indie products on the side.</p><nav id="so"></nav></header>
+<div id="li"></div><section><h2>Articles</h2><ul id="po"></ul></section></main>
+<script src="data.js"></script><script>
+socials('so');
+put('li',S.links,l=>`<a href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt=""><b>${l.t}</b>${arrow}</a>`);
+put('po',S.posts,p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${p.d}</span></a></li>`);
+</script></body></html>

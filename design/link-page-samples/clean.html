@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Clean</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#09090b);--card:light-dark(#fff,#121215);--ink:light-dark(#18181b,#f4f4f5);--mut:light-dark(#52525b,#a1a1aa);--line:light-dark(#e4e4e7,#27272a);--soft:light-dark(#f4f4f5,#1c1c20)}
+body{background:var(--bg);color:var(--ink)}
+main{max-width:30rem;margin:auto;padding:max(40px,env(safe-area-inset-top)) 20px max(40px,env(safe-area-inset-bottom));display:grid;gap:32px}
+header{display:grid;justify-items:center;text-align:center;gap:6px}
+.me{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.02em}p{color:var(--mut)}
+#so{display:flex;gap:8px;margin-top:14px}#so a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+h2{font-size:15px;font-weight:600;margin-bottom:10px}
+#li{display:grid;gap:10px}
+#li a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 14px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .15s,transform .15s}
+#li img{width:44px;height:44px;border-radius:11px}#li b,#po b{font-weight:600;display:block}#li span,#po span{font-size:14px;color:var(--mut);display:block}
+.ar{color:var(--mut)}#li a:active{transform:scale(.98)}
+#po a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}#po li:last-child a{border-bottom:1px solid var(--line)}
+@media(hover:hover){#li a:hover{border-color:var(--mut)}#po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(min-width:900px){main{max-width:62rem;grid-template-columns:18rem 1fr;gap:24px 72px;padding-block:80px;align-items:start}header{justify-items:start;text-align:left;grid-row:span 2;position:sticky;top:80px}.me{width:128px;height:128px}h1{font-size:34px}}
+@media(min-width:2000px){html{font-size:20px}body{font-size:20px}#li span,#po span,h2{font-size:17px}}
+</style></head><body><main>
+<header><img class="me" src="img/me.jpg" alt="Sai Akash Neela"><h1>Sai Akash Neela</h1><p>Senior AI Engineer at Levocell. I build AI, cloud and energy systems, and indie products.</p><nav id="so"></nav></header>
+<section><h2>Links</h2><div id="li"></div></section><section><h2>Articles</h2><ul id="po"></ul></section></main>
+<script src="data.js"></script><script>
+socials('so');
+put('li',S.links,l=>`<a href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt=""><div><b>${l.t}</b><span>${l.d}</span></div>${arrow}</a>`);
+put('po',S.posts,p=>`<li><a href="${post(p.k)}" ${A}><div><b>${p.t}</b><span>${p.d}</span></div>${arrow}</a></li>`);
+</script></body></html>

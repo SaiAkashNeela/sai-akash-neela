@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Home screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+body{color:#fff;background:#17404a}
+.wp{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:30rem;margin:auto;padding:max(28px,env(safe-area-inset-top)) 20px 128px;display:grid;gap:26px}
+.w{background:#fff;color:#13262b;border-radius:26px;padding:16px}
+header{display:flex;gap:14px;align-items:center}.me{width:84px;height:84px;border-radius:20px;object-fit:cover;object-position:30% 20%;flex:none}h1{font-size:22px;line-height:1.1;letter-spacing:-.02em}header p{font-size:15px;color:#43575c;margin-top:4px}
+#li{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px}#li a{display:grid;justify-items:center;gap:8px;font-size:14px;font-weight:600;text-align:center;text-shadow:0 1px 3px #0c2a33;transition:transform .15s}#li img{width:min(72px,20vw);aspect-ratio:1;border-radius:24%;box-shadow:0 3px 8px #0b26304d}#li a:active{transform:scale(.92)}
+h2{font-size:16px;margin-bottom:4px}#po a{display:block;padding:11px 0;border-top:1px solid #d3dcdd}#po li:first-child a{border:0}#po b{font-weight:600;font-size:15px;display:block;line-height:1.3}#po span{font-size:14px;color:#4c6065}
+#so{position:fixed;left:50%;translate:-50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100% - 28px),26rem);background:#e2eef0e6;border-radius:30px;padding:12px;display:flex;justify-content:space-around}
+#so a{width:58px;height:58px;border-radius:15px;background:#13262b;color:#fff;display:grid;place-items:center}#so a:nth-child(2){background:#0a66c2}#so a:nth-child(3){background:#000}#so a:nth-child(4){background:#e0532f}#so svg{width:28px;height:28px}
+@media(max-width:350px){#li a{font-size:13px;letter-spacing:-.02em}#li{column-gap:4px}}@media(max-height:620px){main{padding-bottom:24px}#so{position:static;translate:none;margin:0 auto 20px}}@media(hover:hover){#li a:hover{transform:scale(1.06)}#po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(min-width:600px) and (max-width:999px){main{max-width:38rem;padding-top:56px;gap:36px}#li{gap:30px 12px}#li img{width:96px}#li a{font-size:16px}}
+@media(min-width:1000px){main{max-width:70rem;grid-template-columns:minmax(300px,24rem) 1fr;gap:24px clamp(32px,6vw,96px);padding:clamp(40px,7vh,90px) clamp(28px,5vw,64px) 130px;align-items:start;min-height:100svh;align-content:center}#li{grid-column:2;grid-row:1/span 2;align-self:center;gap:36px 16px;font-size:16px}#li a{font-size:16px}#li img{width:clamp(84px,8.5vw,124px)}}
+</style></head><body>
+<svg class="wp" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5566"/><stop offset=".55" stop-color="#4f9a9b"/><stop offset=".8" stop-color="#f3b98b"/></linearGradient></defs><rect width="400" height="800" fill="url(#s)"/><circle cx="285" cy="500" r="46" fill="#ffe3bd"/><path d="M0 560C60 520 110 500 170 540S290 590 400 510V800H0z" fill="#4c8a8c"/><path d="M0 620c70-50 130-20 200 5s130 10 200-35V800H0z" fill="#2f6b72"/><path d="M0 690c90-50 170-35 240-5s110 15 160-10V800H0z" fill="#1c4d58"/><path d="M0 760c80-40 160-20 230-10s120 0 170-20V800H0z" fill="#123842"/></svg>
+<main><header class="w"><img class="me" src="img/me.jpg" alt="Sai Akash Neela"><div><h1>Sai Akash Neela</h1><p>Senior AI Engineer at Levocell. Tap an app to open it.</p></div></header>
+<nav id="li"></nav><section class="w"><h2>Articles</h2><ul id="po"></ul></section></main><nav id="so"></nav>
+<script src="data.js"></script><script>
+socials('so');
+const wp=document.querySelector('.wp'),wide=()=>{const w=innerWidth>innerHeight;wp.setAttribute('preserveAspectRatio',w?'none':'xMidYMid slice');wp.querySelector('circle').style.display=w||innerWidth<360?'none':''};wide();addEventListener('resize',wide);
+put('li',S.links,l=>`<a href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt="">${l.t}</a>`);
+put('po',S.posts,p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${p.d}</span></a></li>`);
+</script></body></html>

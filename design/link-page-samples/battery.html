@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Battery</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+body{display:flex;flex-direction:column;background:#ffd329;color:#141310;font-family:Rubik,system-ui,sans-serif}
+main{width:100%;padding:max(28px,env(safe-area-inset-top)) 20px 36px;max-width:34rem;margin:auto;display:grid;gap:22px}
+header{display:flex;gap:16px;align-items:center}.me{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}h1{font-size:28px;line-height:1.05;letter-spacing:-.02em;font-weight:700}header p{font-size:15px;margin-top:5px}
+.bat{display:flex;flex-direction:column;align-items:center}.nub{width:32%;height:16px;background:#141310;border-radius:9px 9px 0 0}
+#li{width:100%;background:#141310;border-radius:38px;padding:11px;display:grid;gap:7px;box-shadow:inset 0 0 0 2px #3b3830}
+#li a{display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 18px 12px 14px;background:linear-gradient(#ffe169,#ffd329 45%,#f2bd0c);border-radius:9px;transition:filter .15s}
+#li a:first-child{background:linear-gradient(#fff,#f4f1e4);border-radius:28px 28px 9px 9px;min-height:92px}#li a:last-child{border-radius:9px 9px 28px 28px}
+#li img{width:46px;height:46px;border-radius:12px;flex:none}#li b{font-size:18px;font-weight:600;display:block;line-height:1.2}#li span{font-size:14px;line-height:1.3;display:block;margin-top:2px}#li div{flex:1}#li a:active{filter:brightness(.9)}
+.po{flex:1;background:#141310;color:#fff6d2}.in{max-width:34rem;margin:auto;padding:32px 20px max(36px,env(safe-area-inset-bottom))}h2{font-size:24px;font-weight:600;margin-bottom:8px}#po a{display:block;padding:14px 0;border-top:1px solid #45413a}#po b{font-weight:500;font-size:17px;display:block}#po span{font-size:14px;color:#cdbf8c}
+#so{display:flex;gap:10px;margin-top:22px}#so a{flex:1;height:54px;border-radius:14px;background:#ffd329;color:#141310;display:grid;place-items:center}
+@media(hover:hover){#li a:hover{filter:brightness(1.07)}#po a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:350px){#li a{gap:10px;padding-inline:10px}#li b{font-size:16px}#li .ar{display:none}}
+@media(min-width:1000px){main,.in{max-width:84rem;padding-inline:clamp(40px,5vw,80px)}main{padding-block:56px;gap:36px}.me{width:112px;height:112px}h1{font-size:52px}header p{font-size:19px}header{gap:24px}
+.bat{flex-direction:row}.nub{order:2;width:20px;height:120px;border-radius:0 12px 12px 0;flex:none}#li{grid-template-columns:1.35fr repeat(5,1fr);padding:14px;gap:9px}
+#li a{flex-direction:column;align-items:flex-start;min-height:clamp(250px,34svh,460px);padding:18px 14px}#li div{display:flex;flex-direction:column;justify-content:flex-end}#li a .ar{display:none}#li img{width:56px;height:56px}#li a:first-child{border-radius:26px 9px 9px 26px}#li a:last-child{border-radius:9px 26px 26px 9px}#li b{font-size:clamp(14px,1.18vw,21px)}
+#po{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.in{padding-block:44px}#so a{flex:0 0 72px}}
+</style></head><body><main><header><img class="me" src="img/me.jpg" alt="Sai Akash Neela"><div><h1>Sai Akash Neela</h1><p>I build AI and energy systems at Levocell, and my own apps.</p></div></header>
+<div class="bat"><div class="nub"></div><nav id="li"></nav></div></main>
+<section class="po"><div class="in"><h2>Articles</h2><ul id="po"></ul><nav id="so"></nav></div></section>
+<script src="data.js"></script><script>
+socials('so');
+put('li',S.links,l=>`<a href="${url(l.h)}" ${A}><img src="img/${l.i}.png" alt=""><div><b>${l.t}</b><span>${l.d}</span></div>${arrow}</a>`);
+put('po',S.posts,p=>`<li><a href="${post(p.k)}" ${A}><b>${p.t}</b><span>${p.d}</span></a></li>`);
+</script></body></html>
