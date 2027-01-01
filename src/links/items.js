@@ -1,4 +1,4 @@
-// What each type must have, and what else it may have. `type`, `pinned` and `date` work for all of them.
+// What each type must have, and what else it may have. `type`, `pinned`, `date` and `slug` work for all of them.
 const TYPES = {
   prompt: { must: ['title', 'text', 'date'], may: ['url'] },
   trick: { must: ['title', 'text', 'date'], may: ['url'] },
@@ -6,6 +6,8 @@ const TYPES = {
   article: { must: ['title', 'url', 'date'], may: [] },
   link: { must: ['title', 'url'], may: ['description', 'icon'] }
 };
+/** /bio/link-page shows the whole list, so no item can have that address. */
+export const LIST = 'link-page';
 const LIMITS = { title: 120, description: 160, by: 80, text: 6000 };
 
 const webUrl = (v, protocols) => { try { return protocols.includes(new URL(v).protocol); } catch { return false; } };
@@ -15,7 +17,7 @@ function check(item) {
   if (!item || typeof item !== 'object' || Array.isArray(item)) return ['must be an object in { }'];
   const rules = Object.hasOwn(TYPES, item.type) && TYPES[item.type];
   if (!rules) return [`type must be one of ${Object.keys(TYPES).join(', ')}`];
-  const allowed = ['type', 'pinned', 'date', ...rules.must, ...rules.may], found = [];
+  const allowed = ['type', 'pinned', 'date', 'slug', ...rules.must, ...rules.may], found = [];
   for (const k of Object.keys(item)) if (!allowed.includes(k)) found.push(`${k} is not used for type ${item.type}`);
   for (const k of rules.must) if (item[k] === undefined) found.push(`${k} is missing`);
   for (const k of allowed) {
@@ -27,6 +29,7 @@ function check(item) {
     if (v.length > limit) found.push(`${k} is longer than ${limit} characters`);
     if (k === 'url' && !webUrl(v, ['https:', 'http:'])) found.push('url must be a full address starting with https://');
     if (k === 'icon' && !webUrl(v, ['https:']) && !/^\/(?!\/)[\w./-]+$/.test(v)) found.push('icon must start with https:// or be a file on this site');
+    if (k === 'slug' && (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v) || v.length > 60 || v === LIST)) found.push('slug must be up to 60 small letters, numbers and single dashes, such as my-first-prompt');
     if (k === 'date' && !realDate(v)) found.push('date must be a real date as YYYY-MM-DD');
   }
   return found;
@@ -35,14 +38,29 @@ function check(item) {
 // Two articles or links with one address, or two posts with the same words, are the same thing twice
 const sameness = i => ['article', 'link'].includes(i.type) ? new URL(i.url).href : i.type + ' ' + i.text.trim();
 
+// The address of an item, made from its title, or from the words of a quote
+function autoSlug(i, taken) {
+  const words = (i.title || i.text).normalize('NFKD').replace(/[\u0300-\u036f'\u2019]/g, '').toLowerCase().match(/[a-z0-9]+/g) || [];
+  let base = '';
+  for (const w of words) { if ((base + '-' + w).length > 56) break; base += (base && '-') + w; }
+  base = base || [i.type, i.date].filter(Boolean).join('-');
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  return slug;
+}
+
 function inspect(list) {
-  const good = [], found = [], seen = new Set();
+  const good = [], found = [], seen = new Set(), taken = new Set([LIST]);
   list.forEach((item, n) => {
     let wrong = check(item);
     if (!wrong.length && seen.has(sameness(item))) wrong = ['is already in the list'];
+    if (!wrong.length && taken.has(item.slug)) wrong = ['slug is already used by another entry'];
     if (wrong.length) return wrong.forEach(w => found.push(`Entry ${n + 1}${item?.title ? ` (${String(item.title).slice(0, 40)})` : ''}: ${w}`));
     seen.add(sameness(item));
-    good.push({ item, n });
+    // In file order, so an entry added later never takes the address of an older one
+    const slug = item.slug || autoSlug(item, taken);
+    taken.add(slug);
+    good.push({ item: { ...item, slug }, n });
   });
   return { good, found };
 }

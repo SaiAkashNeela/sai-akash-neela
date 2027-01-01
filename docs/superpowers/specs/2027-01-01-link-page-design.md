@@ -7,7 +7,8 @@
 ## How it works
 
 - Everything is in `links.json`. An agent adds an entry and pushes to `main`. Cloudflare Pages does the rest.
-- A Pages Function makes `/bio/link-page` on the server from that file, so the page works before any script loads.
+- A Pages Function makes the pages on the server from that file, so they work before any script loads.
+- `/bio` is the whole list. `/bio/<slug>` is one item: prompts, tricks and quotes open at the top with the rest below, and articles and links go straight to their address. `/bio/link-page` also shows the list.
 - Types: `prompt`, `trick`, `quote`, `article`, `link`. Posts come first under "Latest", newest first. Links come after.
 - Prompts and tricks open when tapped. Prompts have a Copy button. Quotes show in full.
 - Tabs appear only for types that are in use.

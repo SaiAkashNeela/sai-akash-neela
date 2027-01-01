@@ -15,7 +15,7 @@ public/
   _headers              cache and security headers (Cloudflare)
   bio/                  styles, script, photo and icons for the link page
 links.json              everything on the link page
-functions/              makes /bio/link-page from links.json
+functions/              makes /bio and /bio/<item> from links.json
 src/links/              the link page itself: checks, order and HTML
 test/                   tests for the link page (npm test)
 workers/worker.js       separate Worker that serves GitHub contribution data
@@ -33,7 +33,7 @@ Cloudflare Pages publishes `main` by itself on every push, and gives every other
 
 ## Link page
 
-https://saiakashneela.com/bio/link-page is the page for social bios: prompts, tricks, quotes, articles and links. All of it comes from `links.json`. To add something, edit that file, run `npm run check` and push to `main`. [AGENTS.md](AGENTS.md) has the details, for people and for agents.
+https://saiakash.dev/bio is the page for social bios: prompts, tricks, quotes, articles and links. Every item also has its own address, such as https://saiakash.dev/bio/pilotfox. All of it comes from `links.json`. To add something, edit that file, run `npm run check` and push to `main`. [AGENTS.md](AGENTS.md) has the details, for people and for agents.
 
 To see it locally:
 

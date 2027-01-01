@@ -2,6 +2,33 @@
 (function () {
   'use strict';
   var all = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
+  // Some in-app browsers block the modern way to copy, so fall back to the old one, then to selecting the text
+  function select(el) {
+    var range = document.createRange(), sel = window.getSelection();
+    range.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(range);
+  }
+  all('[data-copy]').forEach(function (btn) {
+    var text = btn.parentNode.querySelector('p'), label = btn.textContent, timer;
+    function say(words) {
+      btn.textContent = words;
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = label; }, 2000);
+    }
+    function oldWay() {
+      var ok = false;
+      select(text);
+      try { ok = document.execCommand('copy'); } catch (e) { /* the text stays selected */ }
+      if (ok) window.getSelection().removeAllRanges();
+      say(ok ? 'Copied' : 'Selected, now copy');
+    }
+    btn.hidden = false;
+    btn.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.textContent).then(function () { say('Copied'); }, oldWay);
+      else oldWay();
+    });
+  });
+
   var input = document.getElementById('q'), cols = document.querySelector('.cols');
   if (!input || !cols) return;
   var tabs = all('[data-filter]'), sections = all('section', cols), filter = '';
@@ -33,31 +60,4 @@
   });
   input.addEventListener('input', run);
   if (input.value) run(); // the browser put an earlier search back
-
-  // Some in-app browsers block the modern way to copy, so fall back to the old one, then to selecting the text
-  function select(el) {
-    var range = document.createRange(), sel = window.getSelection();
-    range.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(range);
-  }
-  all('[data-copy]').forEach(function (btn) {
-    var text = btn.parentNode.querySelector('p'), label = btn.textContent, timer;
-    function say(words) {
-      btn.textContent = words;
-      clearTimeout(timer);
-      timer = setTimeout(function () { btn.textContent = label; }, 2000);
-    }
-    function oldWay() {
-      var ok = false;
-      select(text);
-      try { ok = document.execCommand('copy'); } catch (e) { /* the text stays selected */ }
-      if (ok) window.getSelection().removeAllRanges();
-      say(ok ? 'Copied' : 'Selected, now copy');
-    }
-    btn.hidden = false;
-    btn.setAttribute('aria-live', 'polite');
-    btn.addEventListener('click', function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text.textContent).then(function () { say('Copied'); }, oldWay);
-      else oldWay();
-    });
-  });
 })();

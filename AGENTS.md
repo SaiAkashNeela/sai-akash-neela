@@ -2,12 +2,12 @@
 
 ## Adding to the link page
 
-https://saiakashneela.com/bio/link-page is the page in Sai Akash's Instagram bio. Everything on it comes from `links.json` in this folder. To add something:
+https://saiakash.dev/bio is the page in Sai Akash's Instagram bio. Everything on it comes from `links.json` in this folder. To add something:
 
 1. Pull the latest `main`.
 2. Add one entry to the end of the list in `links.json`. Change nothing else unless asked.
-3. Run `npm run check`. Fix whatever it names.
-4. Commit and push to `main`. The page updates by itself, usually within a minute or two.
+3. Run `npm run check`. Fix whatever it names. When all is well it prints the new item's own address.
+4. Commit and push to `main`. The page updates by itself, usually within a minute or two. Then give back the item's address, so it can go in a post.
 
 Use the words you were given. Do not make up quotes, or who said them.
 
@@ -30,6 +30,8 @@ Use the words you were given. Do not make up quotes, or who said them.
 ```
 
 - `date` is `YYYY-MM-DD`, today unless told otherwise. Newest shows first. Links can leave it out.
+- Every item has its own address, `https://saiakash.dev/bio/<slug>`. A prompt, trick or quote opens there. An article or link goes straight to its `url`.
+- The slug comes from the title, so changing a title changes the address and breaks links already posted. Before you change one, set `"slug"` to the old address. You can also set `"slug"` to choose a shorter one.
 - `"pinned": true` keeps something at the top. Works for every type.
 - `url` is optional for prompts and tricks, and `by` is optional for quotes.
 - `icon` is optional for links: an https:// address of a square image. Without it, the site's own icon is used.

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { problems, usable } from '../src/links/items.js';
 import { renderPage } from '../src/links/page.js';
+import { respond } from '../src/links/respond.js';
 
 const real = JSON.parse(fs.readFileSync(new URL('../links.json', import.meta.url), 'utf8'));
 const TODAY = '2027-01-01';
@@ -85,3 +86,63 @@ test('text is shown as text, never as markup', () => {
 });
 
 test('an empty list still makes a page', () => assert.match(page([]), /Nothing here yet/));
+
+const slugs = list => Object.fromEntries(usable(list).map(i => [i.title || i.text, i.slug]));
+
+test('each item gets a readable address', () => {
+  assert.deepEqual(slugs([{ ...prompt, title: "Don't panic: Café & AI (v2)!" }, quote]), { "Don't panic: Café & AI (v2)!": 'dont-panic-cafe-ai-v2', 'Keep going': 'keep-going' });
+  const long = slugs([{ ...prompt, title: 'word '.repeat(20).trim() }]);
+  assert.match(Object.values(long)[0], /^(word-)+word$/);
+  assert.ok(Object.values(long)[0].length <= 60);
+  assert.deepEqual(slugs([{ ...quote, text: 'నమస్తే' }]), { 'నమస్తే': 'quote-2026-12-04' });
+});
+
+test('adding something new never changes an older address', () => {
+  const second = { ...trick, title: prompt.title, date: '2027-01-01' };
+  const made = usable([prompt, second]);
+  assert.equal(made.find(i => i.type === 'prompt').slug, 'write-better');
+  assert.equal(made.find(i => i.type === 'trick').slug, 'write-better-2');
+});
+
+test('a chosen address is used, and checked', () => {
+  assert.equal(usable([{ ...prompt, slug: 'mine' }])[0].slug, 'mine');
+  for (const slug of ['Has Space', '../x', 'a--b', 'link-page', 'x'.repeat(61)]) assert.match(problems([{ ...prompt, slug }]).join(), /slug/);
+  assert.match(problems([prompt, { ...trick, slug: 'write-better' }])[0], /Entry 2.*slug/);
+});
+
+test('a prompt has its own page, with the rest below', async () => {
+  const r = respond([prompt, quote, article], 'write-better', TODAY), html = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(html, /<title>Write better \| Sai Akash Neela<\/title>/);
+  assert.match(html, /rel="canonical" href="https:\/\/saiakashneela.com\/bio\/write-better"/);
+  assert.equal(html.split('Line one\nLine two').length, 2);
+  assert.ok(html.indexOf('Line two') < html.indexOf('Keep going'));
+});
+
+test('an article or link address goes straight there', () => {
+  const r = respond([article, link], 'an-app', TODAY);
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('Location'), link.url);
+});
+
+test('/bio and /bio/link-page both show the list', async () => {
+  for (const slug of [undefined, 'link-page']) {
+    const r = respond([prompt], slug, TODAY);
+    assert.equal(r.status, 200);
+    assert.match(await r.text(), /canonical" href="https:\/\/saiakashneela.com\/bio"/);
+  }
+});
+
+test('an unknown address says so and still shows the list', async () => {
+  const r = respond([prompt], 'nope<b>', TODAY), html = await r.text();
+  assert.equal(r.status, 404);
+  assert.match(html, /Write better/);
+  assert.match(html, /noindex/);
+  assert.ok(!html.includes('nope<b>'));
+});
+
+test('an item page shows its words as text, never as markup', async () => {
+  const evil = '</title><script>1</script>"><img src=x>';
+  const html = await respond([{ ...prompt, title: evil, text: evil, slug: 'e' }], 'e', TODAY).text();
+  assert.ok(!html.includes('<script>1') && !html.includes('<img src=x'));
+});

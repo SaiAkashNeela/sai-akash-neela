@@ -1,4 +1,4 @@
-/* Link page (/bio/link-page). Colours match the main site. */
+/* Link page (/bio). Colours match the main site. */
 :root { --bg: #fff; --ink: #18181b; --mut: #5b5b64; --line: #ececef; --soft: #f4f4f5; color-scheme: light; }
 html.dark { --bg: #09090b; --ink: #f4f4f5; --mut: #a1a1aa; --line: #222226; --soft: #1c1c20; color-scheme: dark; }
 
@@ -58,6 +58,13 @@ figure { display: flex; gap: 11px; padding: 10px 0; }
 figure div { padding-top: 4px; }
 blockquote { white-space: pre-line; overflow-wrap: break-word; font-weight: 500; }
 figcaption { font-size: 14px; color: var(--mut); }
+.feature { margin: 10px 0 6px; padding: 14px; border-radius: 16px; background: var(--soft); }
+.feature h2 { display: flex; align-items: center; gap: 11px; padding: 0 0 8px; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.feature .mark, .feature .body a { background: var(--bg); }
+.feature .body { padding: 0; }
+.feature figure { padding: 0; }
+.feature blockquote { font-size: 18px; line-height: 1.35; }
+.note { padding: 10px 0 4px; }
 #none { padding: 24px 0; color: var(--mut); }
 
 @media (hover: hover) { li > a:hover b, summary:hover b, h1 a:hover { text-decoration: underline; text-underline-offset: 3px; } }
@@ -70,6 +77,7 @@ figcaption { font-size: 14px; color: var(--mut); }
   .social { margin: 0; order: 1; }
   #q { max-width: 20rem; margin-left: auto; }
   .tabs { margin-top: 8px; }
+  .feature { max-width: 44rem; padding: 20px; }
   .cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
   .cols.one { max-width: 44rem; grid-template-columns: 1fr; }
   section + section { margin-top: 6px; }
